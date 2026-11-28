@@ -1,0 +1,6 @@
+{
+  "name": "LocalHub",
+  "description": "Local business discovery, verified directory, customer enquiry, owner hub, and admin console platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

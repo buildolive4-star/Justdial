@@ -1,0 +1,3788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563EB" />
+  <title>LOCALHUB — Local Business Discovery & Directory Platform</title>
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-light: #EFF6FF;
+      --secondary: #0F172A;
+      --accent: #F59E0B;
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --info: #06B6D4;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      scroll-behavior: smooth;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      outline: none;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Utility Classes */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .gap-3 { gap: 16px; }
+    .gap-4 { gap: 24px; }
+    .wrap { flex-wrap: wrap; }
+    .w-full { width: 100%; }
+    .text-sm { font-size: 13px; }
+    .text-xs { font-size: 11px; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mt-4 { margin-top: 24px; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 12px; }
+    .mb-3 { margin-bottom: 18px; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-secondary { background: var(--primary-light); color: var(--primary); }
+    .btn-secondary:hover { background: #DBEAFE; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #059669; }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+    .btn-danger:hover { background: #FECACA; }
+    .btn-outline { border: 1px solid var(--border); background: #fff; color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-dark { background: var(--secondary); color: #fff; }
+    .btn-sm { padding: 8px 13px; font-size: 12.5px; min-height: 36px; border-radius: 8px; }
+    .btn-xs { padding: 5px 10px; font-size: 11.5px; min-height: 30px; border-radius: 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-blue { background: #DBEAFE; color: #1D4ED8; }
+    .badge-green { background: #D1FAE5; color: #065F46; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-purple { background: #EDE9FE; color: #5B21B6; }
+    .badge-slate { background: #F1F5F9; color: #475569; }
+
+    /* Forms */
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      min-height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    textarea.form-control { min-height: 90px; resize: vertical; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .map-split-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .map-split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .form-control { font-size: 16px; } /* Prevents mobile iOS auto-zoom */
+      .container { padding: 0 12px; }
+    }
+    @media (max-width: 380px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ==================== CUSTOMER HEADER ==================== */
+    .cust-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .cust-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      gap: 8px;
+      padding: 6px 0;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB, #1E40AF);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      flex-shrink: 0;
+    }
+    .location-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 210px;
+      min-width: 0;
+      min-height: 34px;
+    }
+    .location-pill span.loc-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .desktop-nav { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--primary); background: var(--primary-light); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: 0.2s;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+    .icon-btn:hover { background: #E2E8F0; }
+    .notif-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      background: var(--danger);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    @media (max-width: 900px) {
+      .desktop-nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .brand-logo span.brand-text { display: none; }
+      .location-pill { max-width: 155px; font-size: 12px; padding: 6px 9px; }
+      #btn-free-listing-top { padding: 6px 10px; font-size: 11.5px; min-height: 34px; }
+    }
+    @media (max-width: 400px) {
+      #btn-free-listing-top { display: none; }
+      .location-pill { max-width: 165px; }
+    }
+
+    /* ==================== HERO & SEARCH ==================== */
+    .hero-section {
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #3B82F6 100%);
+      color: #fff;
+      padding: 28px 0 38px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .hero-title { font-size: clamp(21px, 4.2vw, 34px); font-weight: 800; letter-spacing: -0.5px; line-height: 1.22; }
+    .hero-sub { color: rgba(255, 255, 255, 0.9); font-size: 14px; margin-top: 6px; }
+
+    .search-box-wrap { position: relative; margin-top: 20px; max-width: 820px; }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 16px;
+      padding: 6px 8px 6px 14px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.22);
+      gap: 8px;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      font-size: 15px;
+      color: var(--text);
+      padding: 10px 4px;
+      min-width: 0;
+      background: transparent;
+    }
+    .voice-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #EFF6FF;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      flex-shrink: 0;
+      font-size: 17px;
+    }
+    .voice-btn.listening { background: #FEE2E2; color: var(--danger); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+    @media (max-width: 520px) {
+      .hero-section { padding: 22px 0 28px; }
+      .search-bar {
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 8px;
+      }
+      .search-bar .search-mag { display: none; }
+      .search-bar input {
+        width: 100%;
+        flex: 1 1 100%;
+        font-size: 16px;
+        padding: 8px 6px;
+        border-bottom: 1px solid #F1F5F9;
+      }
+      .search-bar .voice-btn { flex: 0 0 46px; }
+      .search-bar .btn-search-go { flex: 1; }
+    }
+
+    .search-suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      z-index: 80;
+      max-height: 360px;
+      overflow-y: auto;
+      color: var(--text);
+    }
+    .suggestion-item {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #F1F5F9;
+      cursor: pointer;
+    }
+    .suggestion-item:hover { background: #F8FAFC; }
+
+    .search-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      margin-top: 14px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .search-chips::-webkit-scrollbar { display: none; }
+    .chip-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chip-pill:hover { background: rgba(255, 255, 255, 0.3); }
+
+    /* ==================== CATEGORIES ==================== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: clamp(17px, 3vw, 20px); font-weight: 800; letter-spacing: -0.3px; }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 960px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 540px) { .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
+    @media (max-width: 350px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .cat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow); }
+    .cat-card:active { transform: scale(0.97); }
+    .cat-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .cat-name { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3; word-break: break-word; }
+
+    /* ==================== BUSINESS CARDS ==================== */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 1024px) { .biz-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .biz-grid { grid-template-columns: 1fr; gap: 14px; } }
+
+    .biz-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .biz-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .biz-cover {
+      position: relative;
+      height: 165px;
+      background: #E2E8F0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .biz-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .biz-logo-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 16px;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      border: 3px solid #fff;
+      background: #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--primary);
+      z-index: 2;
+    }
+    .biz-top-tags {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 6px;
+    }
+    .fav-btn {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+    .biz-body { padding: 24px 14px 14px; flex: 1; display: flex; flex-direction: column; }
+    .biz-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .biz-name { font-size: 16.5px; font-weight: 700; color: var(--text); cursor: pointer; line-height: 1.3; }
+    .biz-name:hover { color: var(--primary); }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #059669;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .biz-meta { font-size: 12px; color: var(--text-muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .biz-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .biz-actions .btn { padding: 8px 6px; font-size: 12px; min-height: 38px; }
+
+    /* Horizontal scroll rail */
+    .h-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll > * { scroll-snap-align: start; flex: 0 0 300px; }
+    @media (max-width: 640px) {
+      .h-scroll > * { flex: 0 0 83vw; max-width: 310px; }
+    }
+    .h-scroll::-webkit-scrollbar { height: 5px; }
+    .h-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+
+    /* Banner Slider */
+    .promo-banner {
+      border-radius: 18px;
+      padding: 20px 22px;
+      color: #fff;
+      background: linear-gradient(120deg, #0F172A, #2563EB);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive Map Box */
+    .map-canvas {
+      position: relative;
+      height: 410px;
+      border-radius: 16px;
+      background:
+        linear-gradient(90deg, rgba(226,232,240,0.5) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(rgba(226,232,240,0.5) 1px, transparent 1px) 0 0 / 40px 40px,
+        #EEF2F6;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .map-canvas { height: 320px; }
+    }
+    .map-road {
+      position: absolute;
+      background: #CBD5E1;
+      opacity: 0.55;
+    }
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+      border: 2px solid #fff;
+      transition: transform 0.15s;
+      white-space: nowrap;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-pin:hover, .map-pin.active { transform: translate(-50%, -108%) scale(1.08); background: #0F172A; z-index: 10; }
+
+    /* Bottom Navigation (Mobile) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      min-height: 64px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 95;
+      justify-content: space-around;
+      align-items: center;
+      padding: 4px 4px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+    }
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 5px 8px;
+      border-radius: 12px;
+      min-width: 58px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .bnav-item span:first-child { font-size: 18px; line-height: 1.1; }
+    .bnav-item.active { color: var(--primary); background: var(--primary-light); }
+    @media (max-width: 900px) {
+      .bottom-nav { display: flex; }
+      body.in-customer { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+    }
+
+    /* ==================== PANELS LAYOUT (OWNER & ADMIN) ==================== */
+    .panel-shell { display: flex; min-height: 100vh; width: 100%; }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 115;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    .panel-sidebar {
+      width: 264px;
+      background: #0F172A;
+      color: #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .owner-sidebar { background: #1E293B; }
+    .sidebar-head {
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-close-btn { display: none; }
+    .sidebar-menu { padding: 12px; flex: 1; }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: #94A3B8;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+      margin-bottom: 3px;
+      transition: 0.15s;
+    }
+    .sidebar-item:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .sidebar-item.active { background: var(--primary); color: #fff; }
+
+    .panel-main { flex: 1; min-width: 0; background: #F8FAFC; display: flex; flex-direction: column; }
+    .panel-topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .panel-content { padding: 22px; max-width: 1400px; width: 100%; margin: 0 auto; }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--text); margin-top: 6px; word-break: break-word; }
+    .stat-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    th { background: #F8FAFC; font-weight: 700; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
+    tr:hover td { background: #FAFBFD; }
+
+    @media (max-width: 900px) {
+      .panel-sidebar {
+        position: fixed;
+        left: -280px;
+        z-index: 120;
+        transition: left 0.25s ease;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.25);
+      }
+      .panel-sidebar.open { left: 0; }
+      .sidebar-close-btn { display: inline-flex; }
+      .panel-topbar { padding: 10px 14px; }
+      .panel-content { padding: 14px; }
+    }
+    @media (max-width: 640px) {
+      .panel-topbar .form-control { max-width: 100%; font-size: 13px; min-height: 36px; padding: 6px 10px; }
+      .stat-val { font-size: 20px; }
+    }
+
+    /* ==================== MODALS & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.2s ease;
+    }
+    .modal-box.modal-lg { max-width: 960px; }
+    .modal-box.modal-sm { max-width: 440px; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 5;
+    }
+    .modal-body { padding: 20px; }
+
+    @media (max-width: 640px) {
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-box, .modal-box.modal-lg, .modal-box.modal-sm {
+        max-width: 100%;
+        max-height: 92vh;
+        border-radius: 22px 22px 0 0;
+        animation: slideUp 0.22s ease;
+      }
+      @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      .modal-body { padding: 16px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+      .modal-head { padding: 14px 16px; }
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 350px;
+    }
+    @media (max-width: 640px) {
+      .toast-stack {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+        max-width: none;
+      }
+    }
+    .toast {
+      background: #0F172A;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.2s ease;
+    }
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error { border-left: 4px solid var(--danger); }
+    .toast.info { border-left: 4px solid var(--primary); }
+    @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* Footer */
+    .cust-footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 36px 0 28px;
+      margin-top: 48px;
+    }
+    .plan-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan-card.popular { border-color: var(--primary); box-shadow: 0 10px 25px rgba(37,99,235,0.12); }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tab-btn {
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Filter inputs responsive helpers */
+    .responsive-filter-input { width: 100%; max-width: 280px; }
+    @media (max-width: 640px) {
+      .responsive-filter-input { max-width: 100%; }
+      .search-filter-select { flex: 1 1 46%; min-width: 135px; }
+    }
+  </style>
+</head>
+<body class="in-customer">
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- Global Modal Root -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+
+  <!-- Mobile Sidebar Backdrop (for Owner & Admin panels) -->
+  <div id="panel-backdrop" class="sidebar-backdrop" onclick="closePanelDrawers()"></div>
+
+  <!-- =========================================================
+       1. CUSTOMER / USER PANEL (PRIMARY LANDING APP)
+       ========================================================= -->
+  <div id="customer-app">
+    <header class="cust-header">
+      <div class="container cust-header-inner">
+        <div class="header-left">
+          <div class="brand-logo" onclick="App.navCustomer('home')">
+            <div class="brand-mark">L</div>
+            <span class="brand-text">LOCALHUB</span>
+          </div>
+          <div class="location-pill" onclick="App.openLocationModal()" title="Change Location">
+            <span>📍</span>
+            <span class="loc-text" id="current-loc-label">Indiranagar, Bengaluru</span>
+            <span>▾</span>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" id="desktop-nav">
+          <button class="nav-link active" data-view="home" onclick="App.navCustomer('home')">Home</button>
+          <button class="nav-link" data-view="categories" onclick="App.navCustomer('categories')">Categories</button>
+          <button class="nav-link" data-view="search" onclick="App.navCustomer('search')">Search &amp; Map</button>
+          <button class="nav-link" data-view="enquiries" onclick="App.navCustomer('enquiries')">Enquiries</button>
+          <button class="nav-link" data-view="profile" onclick="App.navCustomer('profile')">Profile</button>
+        </nav>
+
+        <div class="header-right">
+          <button class="btn btn-secondary btn-sm" id="btn-free-listing-top" onclick="App.openBusinessPortal()">+ List Business</button>
+          <button class="icon-btn" onclick="App.openNotificationsModal()" title="Notifications">
+            🔔 <span class="notif-dot" id="cust-notif-count">3</span>
+          </button>
+          <button class="icon-btn" onclick="App.navCustomer('profile')" title="Account &amp; Profile" id="header-user-btn">
+            👤
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="customer-main"></main>
+
+    <footer class="cust-footer">
+      <div class="container">
+        <div class="grid-4">
+          <div>
+            <div class="brand-logo" style="color:#fff">
+              <div class="brand-mark">L</div> <span>LOCALHUB</span>
+            </div>
+            <p class="text-sm mt-2" style="color:#94A3B8">India's modern local business discovery &amp; verified service directory platform.</p>
+            <div class="mt-3 flex gap-2">
+              <select id="lang-select" class="form-control" style="width:auto;min-height:36px;padding:6px 10px;font-size:12px;background:#1E293B;color:#fff;border-color:#334155" onchange="App.changeLang(this.value)">
+                <option value="en">🌐 English</option>
+                <option value="hi">🌐 हिन्दी / Hinglish</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2" style="color:#fff">Explore</h4>
+            <div class="flex flex-col gap-1 text-sm">
+              <a href="javascript:void(0)" onclick="App.navCustomer('categories')">All Categories</a>
+              <a href="javascript:void(0)" onclick="App.navCustomer('search')">Search &amp; Map View</a>
+              <a href="javascript:void(0)" onclick="App.openCompareModal()">Compare Businesses</a>
+              <a href="javascript:void(0)" onclick="App.openCMSModal('about')">About LOCALHUB</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2" style="color:#fff">Support &amp; Legal</h4>
+            <div class="flex flex-col gap-1 text-sm">
+              <a href="javascript:void(0)" onclick="App.openSupportModal()">Help &amp; Support</a>
+              <a href="javascript:void(0)" onclick="App.openCMSModal('privacy')">Privacy Policy</a>
+              <a href="javascript:void(0)" onclick="App.openCMSModal('terms')">Terms &amp; Conditions</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2" style="color:#fff">Partner &amp; Portals</h4>
+            <div class="flex flex-col gap-2 text-sm">
+              <button class="btn btn-primary btn-sm" onclick="App.openBusinessPortal()">🏢 Business Owner Panel</button>
+              <button class="btn btn-outline btn-sm" style="background:transparent;color:#CBD5E1;border-color:#334155" onclick="App.openAdminAuth()">🛡️ Admin Console</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 text-xs flex justify-between wrap gap-2" style="border-top:1px solid #1E293B;color:#64748B;padding-top:16px">
+          <span>© 2026 LOCALHUB Technologies. All rights reserved.</span>
+          <span>Single Unified Database • Real-time Sync Enabled</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="bnav-item active" data-view="home" onclick="App.navCustomer('home')"><span>🏠</span><span>Home</span></button>
+      <button class="bnav-item" data-view="categories" onclick="App.navCustomer('categories')"><span>🗂️</span><span>Categories</span></button>
+      <button class="bnav-item" data-view="search" onclick="App.navCustomer('search')"><span>🔍</span><span>Search</span></button>
+      <button class="bnav-item" data-view="enquiries" onclick="App.navCustomer('enquiries')"><span>💬</span><span>Enquiries</span></button>
+      <button class="bnav-item" data-view="profile" onclick="App.navCustomer('profile')"><span>👤</span><span>Profile</span></button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       2. BUSINESS OWNER PANEL
+       ========================================================= -->
+  <div id="owner-app" class="panel-shell hidden">
+    <aside class="panel-sidebar owner-sidebar" id="owner-sidebar">
+      <div class="sidebar-head">
+        <div class="brand-logo" style="color:#fff;font-size:17px">
+          <div class="brand-mark" style="width:30px;height:30px;font-size:14px">B</div>
+          <span>Owner Hub</span>
+        </div>
+        <button class="btn btn-xs btn-outline sidebar-close-btn" style="color:#fff;border-color:#475569;background:transparent" onclick="OwnerPanel.toggleSidebar()">✕</button>
+      </div>
+      <div class="sidebar-menu" id="owner-menu"></div>
+      <div style="padding:14px;border-top:1px solid rgba(255,255,255,0.08)">
+        <button class="btn btn-outline btn-sm w-full" style="background:transparent;color:#fff;border-color:#475569" onclick="App.switchToCustomer()">← Back to Customer App</button>
+      </div>
+    </aside>
+    <div class="panel-main">
+      <header class="panel-topbar">
+        <div class="flex items-center gap-2">
+          <button class="btn btn-outline btn-sm" onclick="OwnerPanel.toggleSidebar()">☰</button>
+          <h3 class="font-bold" id="owner-page-title">Business Dashboard</h3>
+        </div>
+        <div class="flex items-center gap-2 wrap">
+          <select id="owner-biz-switcher" class="form-control" style="width:auto;min-height:36px;padding:6px 10px;font-size:13px" onchange="OwnerPanel.selectBusiness(this.value)"></select>
+          <span id="owner-user-badge" class="badge badge-blue"></span>
+          <button class="btn btn-danger btn-sm" onclick="OwnerPanel.logout()">Logout</button>
+        </div>
+      </header>
+      <div class="panel-content" id="owner-content"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. SUPER ADMIN PANEL
+       ========================================================= -->
+  <div id="admin-app" class="panel-shell hidden">
+    <aside class="panel-sidebar" id="admin-sidebar">
+      <div class="sidebar-head">
+        <div class="brand-logo" style="color:#fff;font-size:17px">
+          <div class="brand-mark" style="width:30px;height:30px;font-size:14px;background:linear-gradient(135deg,#F59E0B,#D97706)">A</div>
+          <span>Super Admin</span>
+        </div>
+        <button class="btn btn-xs btn-outline sidebar-close-btn" style="color:#fff;border-color:#475569;background:transparent" onclick="AdminPanel.toggleSidebar()">✕</button>
+      </div>
+      <div class="sidebar-menu" id="admin-menu"></div>
+    </aside>
+    <div class="panel-main">
+      <header class="panel-topbar">
+        <div class="flex items-center gap-2">
+          <button class="btn btn-outline btn-sm" onclick="AdminPanel.toggleSidebar()">☰</button>
+          <h3 class="font-bold" id="admin-page-title">Super Admin Dashboard</h3>
+        </div>
+        <div class="flex items-center gap-2 wrap">
+          <select class="form-control" style="width:auto;min-height:36px;padding:6px 10px;font-size:12px" onchange="AdminPanel.roleSwitch(this.value)" title="Role Switcher">
+            <option value="admin">Role: Super Admin</option>
+            <option value="owner">Switch to Owner Panel</option>
+            <option value="customer">Switch to Customer App</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="App.switchToCustomer()">🌐 View Live Site</button>
+          <button class="btn btn-danger btn-sm" onclick="AdminPanel.logout()">Logout</button>
+        </div>
+      </header>
+      <div class="panel-content" id="admin-content"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   SVG ILLUSTRATION GENERATOR (ZERO BROKEN IMAGES - WORKS 100% OFFLINE & ONLINE)
+   ============================================================================ */
+function makeCoverSVG(title, emoji, c1, c2) {
+  const safe = (title || 'LocalHub').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="600" height="320" fill="url(#g)"/>
+    <circle cx="510" cy="70" r="95" fill="rgba(255,255,255,0.12)"/>
+    <circle cx="90" cy="270" r="110" fill="rgba(255,255,255,0.08)"/>
+    <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-size="76">${emoji}</text>
+    <text x="50%" y="76%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="700" font-size="22">${safe.slice(0,26)}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+/* ============================================================================
+   UNIFIED DATABASE ENGINE (SHARED ACROSS CUSTOMER, OWNER & ADMIN PANELS)
+   ============================================================================ */
+const DB_KEY = 'localhub_unified_db_v1';
+
+const DEFAULT_CATEGORIES = [
+  { id: 'cat-1', name: 'Restaurants & Food', icon: '🍽️', color: '#FEF3C7', desc: 'Fine dining, cafes, cloud kitchens & street food', order: 1, active: true, subs: ['North Indian', 'South Indian', 'Cafes & Bakery', 'Fast Food'] },
+  { id: 'cat-2', name: 'Hospitals & Healthcare', icon: '🏥', color: '#FEE2E2', desc: 'Multi-specialty hospitals, clinics & diagnostics', order: 2, active: true, subs: ['Hospitals', 'Dental Clinics', 'Diagnostics', 'Pharmacy'] },
+  { id: 'cat-3', name: 'Education & Coaching', icon: '🎓', color: '#DBEAFE', desc: 'Coaching institutes, schools & skill training', order: 3, active: true, subs: ['IIT/NEET Coaching', 'IT & Coding', 'Schools', 'Music & Arts'] },
+  { id: 'cat-4', name: 'Beauty & Spa', icon: '💆‍♀️', color: '#FCE7F3', desc: 'Unisex salons, spas, bridal makeup & wellness', order: 4, active: true, subs: ['Hair Salon', 'Bridal Makeup', 'Spa & Massage', 'Skin Clinic'] },
+  { id: 'cat-5', name: 'Home Services', icon: '🧹', color: '#D1FAE5', desc: 'Plumbers, electricians, deep cleaning & pest control', order: 5, active: true, subs: ['Electrician', 'Plumber', 'Deep Cleaning', 'Pest Control'] },
+  { id: 'cat-6', name: 'Automobile Services', icon: '🚗', color: '#E0E7FF', desc: 'Car garages, bike service, detailing & tyres', order: 6, active: true, subs: ['Car Service', 'Two Wheeler', 'Car Wash', 'Battery & Tyres'] },
+  { id: 'cat-7', name: 'Real Estate', icon: '🏢', color: '#F3E8FF', desc: 'Property dealers, rentals, commercial & PG', order: 7, active: true, subs: ['Buy/Sell Homes', 'Rental Agents', 'Commercial Space', 'PG & Hostels'] },
+  { id: 'cat-8', name: 'Hotels & Travel', icon: '🏨', color: '#CFFAFE', desc: 'Luxury hotels, resorts, tour operators & cabs', order: 8, active: true, subs: ['Hotels', 'Resorts', 'Travel Agents', 'Car Rentals'] },
+  { id: 'cat-9', name: 'Electronics & Mobile Shops', icon: '📱', color: '#E2E8F0', desc: 'Smartphones, laptops, appliances & accessories', order: 9, active: true, subs: ['Mobile Stores', 'Laptop & PC', 'Home Appliances', 'CCTV Security'] },
+  { id: 'cat-10', name: 'Shopping & Fashion', icon: '🛍️', color: '#FFE4E6', desc: 'Boutiques, ethnic wear, footwear & jewellery', order: 10, active: true, subs: ['Ethnic Wear', 'Boutiques', 'Jewellery', 'Footwear'] },
+  { id: 'cat-11', name: 'Professional Services', icon: '💼', color: '#FEF9C3', desc: 'CA, lawyers, tax consultants & digital agencies', order: 11, active: true, subs: ['Chartered Accountant', 'Legal & Advocates', 'Web & Marketing', 'Insurance'] },
+  { id: 'cat-12', name: 'Events & Entertainment', icon: '🎉', color: '#EDE9FE', desc: 'Wedding planners, photographers, DJs & caterers', order: 12, active: true, subs: ['Wedding Planners', 'Photography', 'Catering', 'Banquet Halls'] },
+  { id: 'cat-13', name: 'Fitness & Gym', icon: '🏋️', color: '#DCFCE7', desc: 'Gyms, yoga studios, crossfit & personal trainers', order: 13, active: true, subs: ['Gym & CrossFit', 'Yoga Studio', 'Zumba & Dance', 'Nutritionist'] },
+  { id: 'cat-14', name: 'Repair & Maintenance', icon: '🔧', color: '#FFEDD5', desc: 'AC repair, fridge, washing machine & mobile repair', order: 14, active: true, subs: ['AC Repair', 'Appliance Repair', 'Mobile Repair', 'Laptop Service'] },
+  { id: 'cat-15', name: 'Construction & Interior', icon: '🏗️', color: '#F1F5F9', desc: 'Architects, interior designers, modular kitchen', order: 15, active: true, subs: ['Interior Designers', 'Architects', 'Modular Kitchen', 'Contractors'] }
+];
+
+function createSeedDB() {
+  const plans = [
+    { id: 'free', name: 'Free Plan', price: 0, durationDays: 365, photoLimit: 3, priority: 1, featured: false, badge: 'Basic', features: ['Basic Business Listing', 'Up to 3 Photos', 'Basic Analytics Dashboard'] },
+    { id: 'silver', name: 'Silver Plan', price: 999, durationDays: 90, photoLimit: 10, priority: 2, featured: false, badge: 'Silver', features: ['Up to 10 Photos', 'Full Business Analytics', 'Priority Enquiry Access'] },
+    { id: 'gold', name: 'Gold Plan', price: 2499, durationDays: 180, photoLimit: 25, priority: 3, featured: true, badge: 'Gold', features: ['Featured Listing Badge', 'Priority Search Placement', 'Advanced Analytics', 'Promotional Offers'] },
+    { id: 'platinum', name: 'Platinum Plan', price: 4999, durationDays: 365, photoLimit: 100, priority: 4, featured: true, badge: 'Platinum', features: ['Premium Featured Listing', 'Highest Search Priority', 'Unlimited Photo Uploads', 'Dedicated Support & Promo'] }
+  ];
+
+  const businesses = [
+    {
+      id: 'biz-1', ownerId: 'usr-owner-1', name: 'Spice Garden Kitchen & Bar', catId: 'cat-1', subcat: 'North Indian',
+      desc: 'Authentic Mughlai, Tandoori & modern Indian cuisine with rooftop seating and live acoustic evenings.',
+      address: '100 Feet Road, HAL 2nd Stage, Indiranagar', city: 'Bengaluru', state: 'Karnataka', pin: '560038',
+      phone: '+91 9845011223', whatsapp: '919845011223', email: 'hello@spicegarden.in', website: 'https://spicegarden.in',
+      gst: '29ABCDE1234F1Z5', openNow: true, hours: '11:00 AM - 11:30 PM',
+      schedule: { Mon:'11 AM - 11:30 PM', Tue:'11 AM - 11:30 PM', Wed:'11 AM - 11:30 PM', Thu:'11 AM - 11:30 PM', Fri:'11 AM - 12:30 AM', Sat:'11 AM - 12:30 AM', Sun:'11 AM - 11:30 PM' },
+      status: 'Approved', verified: true, featured: true, planId: 'platinum', planExpiry: '2027-05-01',
+      distance: 1.2, priceRange: '₹₹', mapX: 48, mapY: 42, emoji: '🍛', c1: '#EA580C', c2: '#9A3412',
+      views: 1420, searches: 3890, calls: 214, waClicks: 178, createdAt: '2026-08-12',
+      services: [{ name: 'Rooftop Table Reservation', price: 'Free' }, { name: 'Corporate Buffet Lunch', price: '₹599 / person' }, { name: 'Private Party Catering', price: '₹750 / plate' }],
+      products: [{ name: 'Royal Nawabi Thali', price: '₹499' }, { name: 'Smoked Butter Chicken', price: '₹420' }],
+      offers: ['FLAT 20% OFF on Weekday Lunch', 'Free Dessert on orders above ₹1200'],
+      faqs: [{ q: 'Is valet parking available?', a: 'Yes, complimentary valet parking is available all day.' }, { q: 'Do you serve Jain food?', a: 'Yes, dedicated Jain preparation is available on request.' }],
+      docs: ['FSSAI License Verified', 'GST Certificate Verified']
+    },
+    {
+      id: 'biz-2', ownerId: 'usr-owner-2', name: 'Apollo Care Multi-Specialty Clinic', catId: 'cat-2', subcat: 'Hospitals',
+      desc: '24x7 emergency care, cardiology, pediatrics, dental & digital diagnostics lab under one roof.',
+      address: '12th Main Road, Indiranagar', city: 'Bengaluru', state: 'Karnataka', pin: '560038',
+      phone: '+91 9845022334', whatsapp: '919845022334', email: 'care@apollocarelocal.in', website: 'https://apollocarelocal.in',
+      gst: '29AAPCA4321B1Z2', openNow: true, hours: 'Open 24 Hours',
+      schedule: { Mon:'24 Hours', Tue:'24 Hours', Wed:'24 Hours', Thu:'24 Hours', Fri:'24 Hours', Sat:'24 Hours', Sun:'24 Hours' },
+      status: 'Approved', verified: true, featured: true, planId: 'gold', planExpiry: '2027-02-15',
+      distance: 0.8, priceRange: '₹₹', mapX: 32, mapY: 55, emoji: '🏥', c1: '#DC2626', c2: '#991B1B',
+      views: 2150, searches: 5100, calls: 490, waClicks: 310, createdAt: '2026-07-19',
+      services: [{ name: 'General Physician Consultation', price: '₹500' }, { name: 'Full Body Health Checkup', price: '₹1,499' }, { name: 'Home Blood Sample Pickup', price: '₹150' }],
+      products: [{ name: 'Diabetes Care Package', price: '₹999' }],
+      offers: ['30% OFF Full Body Checkup Package'],
+      faqs: [{ q: 'Is cashless insurance accepted?', a: 'Yes, all major TPA & health insurers are accepted.' }],
+      docs: ['Clinical Establishment Reg #KA-9921']
+    },
+    {
+      id: 'biz-3', ownerId: 'usr-owner-1', name: 'Aura Luxe Salon & Spa', catId: 'cat-4', subcat: 'Hair Salon',
+      desc: 'Award-winning unisex salon offering Keratin treatments, bridal makeup, Korean facials & aroma spa.',
+      address: 'Koramangala 4th Block, Near Sony World', city: 'Bengaluru', state: 'Karnataka', pin: '560034',
+      phone: '+91 9900112233', whatsapp: '919900112233', email: 'book@auraluxe.in', website: 'https://auraluxe.in',
+      gst: '', openNow: true, hours: '10:00 AM - 9:00 PM',
+      schedule: { Mon:'10 AM - 9 PM', Tue:'10 AM - 9 PM', Wed:'10 AM - 9 PM', Thu:'10 AM - 9 PM', Fri:'10 AM - 9:30 PM', Sat:'9:30 AM - 9:30 PM', Sun:'9:30 AM - 9:30 PM' },
+      status: 'Approved', verified: true, featured: true, planId: 'gold', planExpiry: '2027-03-10',
+      distance: 2.4, priceRange: '₹₹₹', mapX: 68, mapY: 66, emoji: '💇‍♀️', c1: '#DB2777', c2: '#831843',
+      views: 980, searches: 2340, calls: 155, waClicks: 245, createdAt: '2026-09-02',
+      services: [{ name: 'Haircut & Styling', price: '₹699' }, { name: 'Keratin Smooth Therapy', price: '₹3,999' }, { name: 'Deep Tissue Aroma Spa', price: '₹1,999' }],
+      products: [{ name: 'Argan Hair Serum 100ml', price: '₹850' }],
+      offers: ['FLAT ₹500 OFF on Spa + Haircut Combo'],
+      faqs: [{ q: 'Do I need prior appointment?', a: 'Walk-ins are welcome, weekends booking is recommended.' }],
+      docs: ['Trade License Verified']
+    },
+    {
+      id: 'biz-4', ownerId: 'usr-owner-3', name: 'CoolTech AC & Appliance Repair', catId: 'cat-14', subcat: 'AC Repair',
+      desc: 'Same-day doorstep repair for Split/Window AC, Refrigerator, Washing Machine & Microwave with 90-day warranty.',
+      address: 'HSR Layout Sector 2, 27th Main', city: 'Bengaluru', state: 'Karnataka', pin: '560102',
+      phone: '+91 9741234567', whatsapp: '919741234567', email: 'support@cooltechrepair.in', website: '',
+      gst: '29BBCDE9876K1Z1', openNow: true, hours: '8:00 AM - 9:00 PM',
+      schedule: { Mon:'8 AM - 9 PM', Tue:'8 AM - 9 PM', Wed:'8 AM - 9 PM', Thu:'8 AM - 9 PM', Fri:'8 AM - 9 PM', Sat:'8 AM - 9 PM', Sun:'9 AM - 7 PM' },
+      status: 'Approved', verified: true, featured: false, planId: 'silver', planExpiry: '2027-01-20',
+      distance: 3.1, priceRange: '₹', mapX: 76, mapY: 30, emoji: '❄️', c1: '#0284C7', c2: '#075985',
+      views: 870, searches: 2900, calls: 320, waClicks: 280, createdAt: '2026-10-14',
+      services: [{ name: 'Foam-Jet AC Service', price: '₹499' }, { name: 'AC Gas Refill (R32/R410)', price: '₹2,199' }, { name: 'Washing Machine Checkup', price: '₹299' }],
+      products: [{ name: 'Heavy Duty AC Stabilizer', price: '₹2,499' }],
+      offers: ['Zero Visiting Charge on Repair Confirmation'],
+      faqs: [{ q: 'Is warranty provided?', a: 'Yes, 90-day service warranty on all replaced spare parts.' }],
+      docs: ['GST Certificate Verified']
+    },
+    {
+      id: 'biz-5', ownerId: 'usr-owner-2', name: 'CodeCraft IIT & Tech Academy', catId: 'cat-3', subcat: 'IT & Coding',
+      desc: 'Premier coaching for JEE, NEET, Full-Stack Software Engineering & Data Science with live placement support.',
+      address: 'Jayanagar 4th Block, 11th Main', city: 'Bengaluru', state: 'Karnataka', pin: '560011',
+      phone: '+91 9880112244', whatsapp: '919880112244', email: 'admissions@codecraft.edu.in', website: 'https://codecraft.edu.in',
+      gst: '', openNow: true, hours: '8:30 AM - 8:00 PM',
+      schedule: { Mon:'8:30 AM - 8 PM', Tue:'8:30 AM - 8 PM', Wed:'8:30 AM - 8 PM', Thu:'8:30 AM - 8 PM', Fri:'8:30 AM - 8 PM', Sat:'9 AM - 6 PM', Sun:'Closed' },
+      status: 'Approved', verified: true, featured: true, planId: 'gold', planExpiry: '2027-04-12',
+      distance: 4.5, priceRange: '₹₹', mapX: 22, mapY: 75, emoji: '🎓', c1: '#2563EB', c2: '#1E3A8A',
+      views: 1120, searches: 1940, calls: 185, waClicks: 162, createdAt: '2026-09-20',
+      services: [{ name: 'Full Stack Bootcamp (6 Months)', price: '₹35,000' }, { name: 'JEE Foundation Batch', price: '₹48,000' }],
+      products: [{ name: 'DSA Interview Prep Kit', price: '₹999' }],
+      offers: ['Free 7-Day Demo Classes + Scholarship Test'],
+      faqs: [{ q: 'Are weekend batches available?', a: 'Yes, dedicated weekend batches for working professionals.' }],
+      docs: ['Trust Registration Certificate']
+    },
+    {
+      id: 'biz-6', ownerId: 'usr-owner-3', name: 'IronPulse Fitness & CrossFit', catId: 'cat-13', subcat: 'Gym & CrossFit',
+      desc: '12,000 sq.ft imported equipment gym, certified personal trainers, steam room & group Zumba classes.',
+      address: 'MG Road, Church Street Corner', city: 'Bengaluru', state: 'Karnataka', pin: '560001',
+      phone: '+91 9611223344', whatsapp: '919611223344', email: 'fit@ironpulse.in', website: '',
+      gst: '', openNow: true, hours: '5:30 AM - 10:30 PM',
+      schedule: { Mon:'5:30 AM - 10:30 PM', Tue:'5:30 AM - 10:30 PM', Wed:'5:30 AM - 10:30 PM', Thu:'5:30 AM - 10:30 PM', Fri:'5:30 AM - 10:30 PM', Sat:'6 AM - 9 PM', Sun:'7 AM - 2 PM' },
+      status: 'Approved', verified: true, featured: false, planId: 'silver', planExpiry: '2027-01-30',
+      distance: 2.9, priceRange: '₹₹', mapX: 40, mapY: 24, emoji: '🏋️', c1: '#059669', c2: '#065F46',
+      views: 740, searches: 1620, calls: 98, waClicks: 134, createdAt: '2026-10-28',
+      services: [{ name: 'Monthly Membership', price: '₹2,200' }, { name: 'Annual Transformation Plan', price: '₹14,999' }],
+      products: [{ name: 'Whey Isolate 2kg', price: '₹4,499' }],
+      offers: ['3 Days Free Trial Pass'],
+      faqs: [{ q: 'Is trainer guidance included?', a: 'General floor trainer is included in all plans.' }],
+      docs: ['Shop & Establishment License']
+    },
+    {
+      id: 'biz-7', ownerId: 'usr-owner-2', name: 'GadgetZone Apple & Laptop Hub', catId: 'cat-9', subcat: 'Mobile Stores',
+      desc: 'Authorized multi-brand smartphone, MacBook & accessories store with instant exchange & EMI.',
+      address: 'SP Road & Indiranagar 80ft Road', city: 'Bengaluru', state: 'Karnataka', pin: '560038',
+      phone: '+91 9988776655', whatsapp: '919988776655', email: 'sales@gadgetzone.in', website: 'https://gadgetzone.in',
+      gst: '29AADCG7788L1Z9', openNow: true, hours: '10:30 AM - 9:30 PM',
+      schedule: { Mon:'10:30 AM - 9:30 PM', Tue:'10:30 AM - 9:30 PM', Wed:'10:30 AM - 9:30 PM', Thu:'10:30 AM - 9:30 PM', Fri:'10:30 AM - 9:30 PM', Sat:'10:30 AM - 9:30 PM', Sun:'11 AM - 8 PM' },
+      status: 'Approved', verified: true, featured: false, planId: 'free', planExpiry: '2027-11-01',
+      distance: 1.5, priceRange: '₹₹₹', mapX: 57, mapY: 48, emoji: '📱', c1: '#4F46E5', c2: '#312E81',
+      views: 610, searches: 1480, calls: 112, waClicks: 89, createdAt: '2026-11-05',
+      services: [{ name: 'Phone Screen Replacement', price: '₹1,999+' }, { name: 'Old Phone Instant Buyback', price: 'Best Value' }],
+      products: [{ name: 'MagSafe Fast Charger', price: '₹1,799' }],
+      offers: ['0% Down Payment on Bajaj & HDFC Cards'],
+      faqs: [{ q: 'Do you sell GST billed products?', a: 'Yes, 100% genuine GST invoice with brand warranty.' }],
+      docs: ['GST Certificate Verified']
+    },
+    {
+      id: 'biz-8', ownerId: 'usr-owner-3', name: 'UrbanNest Interiors & Modular', catId: 'cat-15', subcat: 'Interior Designers',
+      desc: 'Turnkey home interiors, modular kitchens, wardrobes & 3D architectural visualization.',
+      address: 'Whitefield Main Road, Near ITPL', city: 'Bengaluru', state: 'Karnataka', pin: '560066',
+      phone: '+91 9844556677', whatsapp: '919844556677', email: 'design@urbannest.in', website: 'https://urbannest.in',
+      gst: '29AABCU5566M1Z3', openNow: false, hours: '10:00 AM - 7:00 PM',
+      schedule: { Mon:'10 AM - 7 PM', Tue:'10 AM - 7 PM', Wed:'10 AM - 7 PM', Thu:'10 AM - 7 PM', Fri:'10 AM - 7 PM', Sat:'10 AM - 7 PM', Sun:'By Appt' },
+      status: 'Approved', verified: true, featured: true, planId: 'platinum', planExpiry: '2027-06-15',
+      distance: 6.2, priceRange: '₹₹₹', mapX: 84, mapY: 50, emoji: '🏠', c1: '#7C3AED', c2: '#4C1D95',
+      views: 1320, searches: 2670, calls: 164, waClicks: 210, createdAt: '2026-11-12',
+      services: [{ name: '2BHK Full Home Interior', price: '₹4.5 Lakh+' }, { name: 'Modular Kitchen Setup', price: '₹1.2 Lakh+' }],
+      products: [{ name: 'Custom Study Workstation', price: '₹24,000' }],
+      offers: ['Free 3D Home Design Consultation'],
+      faqs: [{ q: 'What is the delivery timeline?', a: '45 days guaranteed handover after design sign-off.' }],
+      docs: ['GST & ISO 9001 Certified']
+    },
+    {
+      id: 'biz-9', ownerId: 'usr-owner-1', name: 'SwiftWheels Multi-Car Garage', catId: 'cat-6', subcat: 'Car Service',
+      desc: 'Periodic car servicing, denting-painting, ceramic coating & 24hr roadside assistance.',
+      address: 'Outer Ring Road, Marathahalli', city: 'Bengaluru', state: 'Karnataka', pin: '560037',
+      phone: '+91 9739001122', whatsapp: '919739001122', email: 'service@swiftwheels.in', website: '',
+      gst: '', openNow: true, hours: '8:30 AM - 8:30 PM',
+      schedule: { Mon:'8:30 AM - 8:30 PM', Tue:'8:30 AM - 8:30 PM', Wed:'8:30 AM - 8:30 PM', Thu:'8:30 AM - 8:30 PM', Fri:'8:30 AM - 8:30 PM', Sat:'8:30 AM - 8:30 PM', Sun:'9 AM - 5 PM' },
+      status: 'Pending', verified: false, featured: false, planId: 'free', planExpiry: '2027-11-25',
+      distance: 5.0, priceRange: '₹₹', mapX: 70, mapY: 82, emoji: '🚗', c1: '#334155', c2: '#0F172A',
+      views: 42, searches: 110, calls: 4, waClicks: 2, createdAt: '2026-11-26',
+      services: [{ name: 'Periodic Car Service', price: '₹2,499' }, { name: '3M Ceramic Coating', price: '₹11,999' }],
+      products: [], offers: ['Free Pickup & Drop'],
+      faqs: [{ q: 'Do you use OEM spare parts?', a: 'Yes, 100% genuine OES/OEM spares.' }],
+      docs: ['Trade License Uploaded (Awaiting Review)']
+    },
+    {
+      id: 'biz-10', ownerId: 'usr-owner-2', name: 'Royal Banquet & Wedding Co.', catId: 'cat-12', subcat: 'Wedding Planners',
+      desc: 'AC banquet halls for 500 guests, floral decor, live DJ & bespoke wedding planning services.',
+      address: 'Sadashivanagar Palace Road', city: 'Bengaluru', state: 'Karnataka', pin: '560080',
+      phone: '+91 9845998877', whatsapp: '919845998877', email: 'events@royalbanquet.in', website: '',
+      gst: '', openNow: true, hours: '9:00 AM - 10:00 PM',
+      schedule: { Mon:'9 AM - 10 PM', Tue:'9 AM - 10 PM', Wed:'9 AM - 10 PM', Thu:'9 AM - 10 PM', Fri:'9 AM - 10 PM', Sat:'9 AM - 10 PM', Sun:'9 AM - 10 PM' },
+      status: 'Pending', verified: false, featured: false, planId: 'silver', planExpiry: '2027-02-28',
+      distance: 5.8, priceRange: '₹₹₹', mapX: 18, mapY: 32, emoji: '🎉', c1: '#BE185D', c2: '#831843',
+      views: 15, searches: 40, calls: 1, waClicks: 1, createdAt: '2026-11-27',
+      services: [{ name: 'Full Day Banquet Package', price: '₹1,25,000' }],
+      products: [], offers: ['10% Early Bird Booking Discount'],
+      faqs: [], docs: ['Fire NOC & GST Uploaded']
+    }
+  ];
+
+  const users = [
+    { id: 'usr-cust-1', name: 'Aarav Sharma', mobile: '9876543210', email: 'aarav@gmail.com', role: 'customer', city: 'Bengaluru', addresses: ['Flat 402, Palm Grove, Indiranagar', 'WeWork Galaxy, Residency Road'], active: true, referralCode: 'AARAV500', rewards: 250, joined: '2026-06-15' },
+    { id: 'usr-cust-2', name: 'Priya Nair', mobile: '9876500011', email: 'priya.nair@yahoo.com', role: 'customer', city: 'Bengaluru', addresses: ['Koramangala 6th Block'], active: true, referralCode: 'PRIYA200', rewards: 100, joined: '2026-08-22' },
+    { id: 'usr-owner-1', name: 'Vikram Malhotra', mobile: '9845011223', email: 'owner@spicegarden.in', password: 'owner123', role: 'owner', city: 'Bengaluru', active: true, joined: '2026-07-01' },
+    { id: 'usr-owner-2', name: 'Dr. Kavita Rao', mobile: '9845022334', email: 'care@apollocarelocal.in', password: 'owner123', role: 'owner', city: 'Bengaluru', active: true, joined: '2026-07-15' },
+    { id: 'usr-owner-3', name: 'Rohan Verma', mobile: '9741234567', email: 'support@cooltechrepair.in', password: 'owner123', role: 'owner', city: 'Bengaluru', active: true, joined: '2026-09-10' },
+    { id: 'usr-admin-1', name: 'Super Admin', mobile: '9000000000', email: 'admin@localhub.in', password: 'admin123', role: 'admin', city: 'Bengaluru', active: true, joined: '2026-01-01' }
+  ];
+
+  const reviews = [
+    { id: 'rev-1', bizId: 'biz-1', userId: 'usr-cust-1', userName: 'Aarav Sharma', rating: 5, text: 'Amazing butter chicken and rooftop ambience! Staff was super courteous.', date: '2026-11-18', photo: true, reported: false, status: 'Approved' },
+    { id: 'rev-2', bizId: 'biz-1', userId: 'usr-cust-2', userName: 'Priya Nair', rating: 4, text: 'Great live music on Friday night. Slightly crowded after 9 PM.', date: '2026-11-10', photo: false, reported: false, status: 'Approved' },
+    { id: 'rev-3', bizId: 'biz-2', userId: 'usr-cust-1', userName: 'Aarav Sharma', rating: 5, text: 'Very clean clinic, got full body checkup done in under 45 minutes.', date: '2026-11-02', photo: false, reported: false, status: 'Approved' },
+    { id: 'rev-4', bizId: 'biz-3', userId: 'usr-cust-2', userName: 'Priya Nair', rating: 5, text: 'Best keratin treatment in Koramangala! Totally worth it.', date: '2026-11-14', photo: true, reported: false, status: 'Approved' },
+    { id: 'rev-5', bizId: 'biz-4', userId: 'usr-cust-1', userName: 'Aarav Sharma', rating: 4, text: 'Technician arrived within 2 hours and fixed AC cooling issue.', date: '2026-11-20', photo: false, reported: true, status: 'Approved' }
+  ];
+
+  const enquiries = [
+    { id: 'enq-1', bizId: 'biz-1', bizName: 'Spice Garden Kitchen & Bar', userId: 'usr-cust-1', customerName: 'Aarav Sharma', mobile: '9876543210', service: 'Private Party Catering', message: 'Looking for dinner buffet for 25 guests this Saturday.', location: 'Indiranagar', date: '2026-11-24', status: 'New', notes: '' },
+    { id: 'enq-2', bizId: 'biz-2', bizName: 'Apollo Care Multi-Specialty Clinic', userId: 'usr-cust-1', customerName: 'Aarav Sharma', mobile: '9876543210', service: 'Full Body Health Checkup', message: 'Need morning home sample collection slot.', location: 'Indiranagar', date: '2026-11-21', status: 'Contacted', notes: 'Called patient, slot booked for 7:30 AM.' },
+    { id: 'enq-3', bizId: 'biz-4', bizName: 'CoolTech AC & Appliance Repair', userId: 'usr-cust-2', customerName: 'Priya Nair', mobile: '9876500011', service: 'Foam-Jet AC Service', message: '2 Split ACs need servicing before summer.', location: 'Koramangala', date: '2026-11-19', status: 'Completed', notes: 'Technician Ramesh completed job. Paid ₹998.' }
+  ];
+
+  const payments = [
+    { id: 'pay-9001', razorpayId: 'pay_RZP_882190', bizId: 'biz-1', bizName: 'Spice Garden Kitchen & Bar', plan: 'Platinum Plan', amount: 4999, type: 'Subscription', status: 'Success', date: '2026-11-01' },
+    { id: 'pay-9002', razorpayId: 'pay_RZP_882411', bizId: 'biz-2', bizName: 'Apollo Care Multi-Specialty Clinic', plan: 'Gold Plan', amount: 2499, type: 'Subscription', status: 'Success', date: '2026-11-09' },
+    { id: 'pay-9003', razorpayId: 'pay_RZP_882690', bizId: 'biz-3', bizName: 'Aura Luxe Salon & Spa', plan: 'Gold Plan', amount: 2499, type: 'Subscription', status: 'Success', date: '2026-11-15' },
+    { id: 'pay-9004', razorpayId: 'pay_RZP_882995', bizId: 'biz-8', bizName: 'UrbanNest Interiors & Modular', plan: 'Platinum Plan', amount: 4999, type: 'Subscription', status: 'Success', date: '2026-11-18' },
+    { id: 'pay-9005', razorpayId: 'pay_RZP_883102', bizId: 'biz-4', bizName: 'CoolTech AC & Appliance Repair', plan: 'Silver Plan', amount: 999, type: 'Subscription', status: 'Success', date: '2026-11-22' },
+    { id: 'pay-9006', razorpayId: 'pay_RZP_883450', bizId: 'biz-1', bizName: 'Spice Garden Kitchen & Bar', plan: 'Home Banner Ad', amount: 1500, type: 'Advertisement', status: 'Success', date: '2026-11-25' }
+  ];
+
+  const ads = [
+    { id: 'ad-1', name: 'Festive Dining Carnival', bizId: 'biz-1', bizName: 'Spice Garden Kitchen & Bar', type: 'Home Page Banner', targetCat: 'Restaurants & Food', targetCity: 'Bengaluru', start: '2026-11-01', end: '2026-12-31', budget: 5000, status: 'Active', headline: 'Flat 20% OFF on Rooftop Dining & Parties!', cta: 'Explore Menu' },
+    { id: 'ad-2', name: 'Winter Full Body Checkup', bizId: 'biz-2', bizName: 'Apollo Care Multi-Specialty Clinic', type: 'Featured Business', targetCat: 'Hospitals & Healthcare', targetCity: 'Bengaluru', start: '2026-11-10', end: '2026-12-20', budget: 3500, status: 'Active', headline: 'Preventive Health Checkup starting ₹999', cta: 'Book Slot' }
+  ];
+
+  const coupons = [
+    { id: 'cpn-1', code: 'LOCAL20', discountPct: 20, maxDiscount: 1000, target: 'Subscriptions & Ads', active: true, expiry: '2026-12-31' },
+    { id: 'cpn-2', code: 'WELCOME500', discountPct: 15, maxDiscount: 500, target: 'First Business Upgrade', active: true, expiry: '2026-12-31' }
+  ];
+
+  const notifications = [
+    { id: 'ntf-1', target: 'all', title: 'Flat 20% OFF at Spice Garden!', msg: 'Weekend rooftop dining offer live in Indiranagar.', time: '2h ago', read: false },
+    { id: 'ntf-2', target: 'customer', title: 'Enquiry Update: Apollo Care', msg: 'Your health checkup enquiry was marked Contacted.', time: '1d ago', read: false },
+    { id: 'ntf-3', target: 'owner', title: 'New Enquiry Received', msg: 'Aarav Sharma requested Private Party Catering.', time: '3h ago', read: false }
+  ];
+
+  const tickets = [
+    { id: 'tkt-101', user: 'Aarav Sharma', role: 'Customer', subject: 'Unable to upload second review photo', status: 'Open', date: '2026-11-26' },
+    { id: 'tkt-102', user: 'Vikram Malhotra', role: 'Business Owner', subject: 'Need GST invoice PDF for Platinum upgrade', status: 'Resolved', date: '2026-11-20' }
+  ];
+
+  const cms = {
+    about: 'LOCALHUB is India’s unified local business discovery and digital growth platform connecting millions of customers with verified neighborhood shops, doctors, restaurants, and service experts.',
+    privacy: 'We respect your privacy. Phone numbers and enquiries are shared only with the businesses you explicitly contact. Payment credentials are processed securely via Razorpay webhooks.',
+    terms: 'Businesses listed on LOCALHUB undergo verification checks. Fake reviews or spam enquiries are strictly prohibited and subject to account suspension.'
+  };
+
+  const settings = {
+    appName: 'LOCALHUB',
+    cityDefault: 'Indiranagar, Bengaluru',
+    razorpayKeyId: 'rzp_live_localhub_demo99x',
+    maintenance: false,
+    autoApprove: false
+  };
+
+  return {
+    categories: DEFAULT_CATEGORIES,
+    plans,
+    businesses,
+    users,
+    reviews,
+    enquiries,
+    payments,
+    ads,
+    coupons,
+    notifications,
+    tickets,
+    cms,
+    settings,
+    staff: [
+      { id: 'stf-1', name: 'Super Admin', email: 'admin@localhub.in', role: 'Super Admin', status: 'Active' },
+      { id: 'stf-2', name: 'Neha Kulkarni', email: 'neha.mod@localhub.in', role: 'Business Verifier', status: 'Active' }
+    ]
+  };
+}
+
+const Store = {
+  data: null,
+  init() {
+    try {
+      const saved = localStorage.getItem(DB_KEY);
+      this.data = saved ? JSON.parse(saved) : createSeedDB();
+      if (!saved) this.save();
+    } catch (e) {
+      this.data = createSeedDB();
+    }
+  },
+  save() {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(this.data)); } catch (e) {}
+  },
+  reset() {
+    this.data = createSeedDB();
+    this.save();
+  }
+};
+Store.init();
+
+/* ============================================================================
+   GLOBAL SESSION & HELPER FUNCTIONS
+   ============================================================================ */
+const Session = {
+  location: Store.data.settings.cityDefault,
+  lang: 'en',
+  customerUser: JSON.parse(localStorage.getItem('lh_cust_user') || 'null'),
+  ownerUser: JSON.parse(localStorage.getItem('lh_owner_user') || 'null'),
+  adminUser: JSON.parse(localStorage.getItem('lh_admin_user') || 'null'),
+  favourites: JSON.parse(localStorage.getItem('lh_favs') || '["biz-1","biz-3"]'),
+  recentSearches: JSON.parse(localStorage.getItem('lh_recent_searches') || '["Butter Chicken","AC Repair","Dentist"]'),
+  recentlyViewed: JSON.parse(localStorage.getItem('lh_recent_viewed') || '["biz-1","biz-2"]'),
+  compareList: JSON.parse(localStorage.getItem('lh_compare') || '[]'),
+  savePrefs() {
+    localStorage.setItem('lh_cust_user', JSON.stringify(this.customerUser));
+    localStorage.setItem('lh_owner_user', JSON.stringify(this.ownerUser));
+    localStorage.setItem('lh_admin_user', JSON.stringify(this.adminUser));
+    localStorage.setItem('lh_favs', JSON.stringify(this.favourites));
+    localStorage.setItem('lh_recent_searches', JSON.stringify(this.recentSearches));
+    localStorage.setItem('lh_recent_viewed', JSON.stringify(this.recentlyViewed));
+    localStorage.setItem('lh_compare', JSON.stringify(this.compareList));
+  }
+};
+
+function closePanelDrawers() {
+  document.getElementById('owner-sidebar').classList.remove('open');
+  document.getElementById('admin-sidebar').classList.remove('open');
+  document.getElementById('panel-backdrop').classList.remove('open');
+}
+
+function toast(msg, type = 'info') {
+  const stack = document.getElementById('toast-stack');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️'}</span><span>${msg}</span>`;
+  stack.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3200);
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function getCat(catId) {
+  return Store.data.categories.find(c => c.id === catId) || { name: 'General', icon: '🏪', color: '#F1F5F9' };
+}
+
+function getBizRating(bizId) {
+  const revs = Store.data.reviews.filter(r => r.bizId === bizId && r.status === 'Approved');
+  if (!revs.length) return { avg: '4.5', count: 0 };
+  const sum = revs.reduce((a, b) => a + Number(b.rating), 0);
+  return { avg: (sum / revs.length).toFixed(1), count: revs.length };
+}
+
+function getApprovedBusinesses() {
+  return Store.data.businesses.filter(b => b.status === 'Approved');
+}
+
+function openModal(title, bodyHTML, size = '') {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="modal-box ${size}">
+      <div class="modal-head">
+        <h3 class="font-bold" style="font-size:16px">${title}</h3>
+        <button class="icon-btn" style="width:36px;height:36px" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">${bodyHTML}</div>
+    </div>`;
+  root.classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modal-root').classList.add('hidden');
+}
+
+document.getElementById('modal-root').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-root') closeModal();
+});
+
+/* ============================================================================
+   CUSTOMER PANEL APPLICATION
+   ============================================================================ */
+const App = {
+  view: 'home',
+  searchState: {
+    q: '',
+    catId: '',
+    filter: 'all',
+    sort: 'relevance',
+    price: '',
+    mapMode: false
+  },
+
+  init() {
+    this.updateHeaderState();
+    this.navCustomer('home');
+  },
+
+  updateHeaderState() {
+    document.getElementById('current-loc-label').textContent = Session.location;
+    const unread = Store.data.notifications.filter(n => !n.read && (n.target === 'all' || n.target === 'customer')).length;
+    const dot = document.getElementById('cust-notif-count');
+    dot.textContent = unread;
+    dot.classList.toggle('hidden', unread === 0);
+    document.getElementById('header-user-btn').textContent = Session.customerUser ? Session.customerUser.name.charAt(0).toUpperCase() : '👤';
+  },
+
+  switchToCustomer() {
+    closePanelDrawers();
+    document.getElementById('owner-app').classList.add('hidden');
+    document.getElementById('admin-app').classList.add('hidden');
+    document.getElementById('customer-app').classList.remove('hidden');
+    document.body.classList.add('in-customer');
+    this.updateHeaderState();
+    this.renderCustomerView();
+  },
+
+  navCustomer(view, opts = {}) {
+    this.view = view;
+    if (opts.catId !== undefined) this.searchState.catId = opts.catId;
+    if (opts.q !== undefined) this.searchState.q = opts.q;
+    if (opts.filter !== undefined) this.searchState.filter = opts.filter;
+
+    document.querySelectorAll('.desktop-nav .nav-link, .bottom-nav .bnav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === view);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.renderCustomerView();
+  },
+
+  renderCustomerView() {
+    const main = document.getElementById('customer-main');
+    if (this.view === 'home') main.innerHTML = this.renderHome();
+    else if (this.view === 'categories') main.innerHTML = this.renderCategoriesPage();
+    else if (this.view === 'search') main.innerHTML = this.renderSearchPage();
+    else if (this.view === 'enquiries') main.innerHTML = this.renderEnquiriesPage();
+    else if (this.view === 'profile') main.innerHTML = this.renderProfilePage();
+  },
+
+  /* ---------------- HOME SCREEN ---------------- */
+  renderHome() {
+    const approved = getApprovedBusinesses();
+    const featured = approved.filter(b => b.featured);
+    const topRated = [...approved].sort((a, b) => Number(getBizRating(b.id).avg) - Number(getBizRating(a.id).avg)).slice(0, 6);
+    const nearby = [...approved].sort((a, b) => a.distance - b.distance).slice(0, 6);
+    const recent = [...approved].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 4);
+    const activeCats = Store.data.categories.filter(c => c.active).sort((a, b) => a.order - b.order);
+    const activeAds = Store.data.ads.filter(a => a.status === 'Active');
+    const isHi = Session.lang === 'hi';
+
+    return `
+      <section class="hero-section">
+        <div class="container">
+          <h1 class="hero-title">${isHi ? 'अपने आस-पास के बेस्ट बिज़नेस और सेवाएँ खोजें' : 'Discover Trusted Local Businesses & Services Near You'}</h1>
+          <p class="hero-sub">${isHi ? 'हज़ारों वेरीफ़ाइड दुकानें, डॉक्टर, रेस्टोरेंट और होम सर्विसेज़ एक क्लिक में' : `Verified shops, restaurants, doctors & experts across ${esc(Session.location)}`}</p>
+
+          <div class="search-box-wrap">
+            <div class="search-bar">
+              <span class="search-mag">🔍</span>
+              <input type="text" id="home-search-input"
+                placeholder="Search for shops, services, doctors, restaurants..."
+                oninput="App.handleLiveSuggest(this.value)"
+                onkeydown="if(event.key==='Enter') App.executeSearch(this.value)" />
+              <button class="voice-btn" id="voice-btn-home" onclick="App.startVoiceSearch('home-search-input')" title="Voice Search">🎤</button>
+              <button class="btn btn-primary btn-search-go" onclick="App.executeSearch(document.getElementById('home-search-input').value)">Search</button>
+            </div>
+            <div id="search-suggestions" class="search-suggestions hidden"></div>
+          </div>
+
+          <div class="search-chips">
+            <span class="text-xs" style="opacity:0.85;align-self:center;flex-shrink:0">Popular:</span>
+            ${['Restaurants', 'Doctors', 'AC Repair', 'Salon', 'Gym', 'Interior'].map(tag =>
+              `<span class="chip-pill" onclick="App.executeSearch('${tag}')">${tag}</span>`
+            ).join('')}
+            ${Session.recentSearches.slice(0, 3).map(rs =>
+              `<span class="chip-pill" style="background:rgba(15,23,42,0.28)" onclick="App.executeSearch('${esc(rs)}')">🕒 ${esc(rs)}</span>`
+            ).join('')}
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        ${activeAds.length ? `
+          <div class="promo-banner">
+            <div>
+              <span class="badge badge-amber">SPONSORED OFFER</span>
+              <h2 class="mt-1 font-bold" style="font-size:clamp(18px,3.2vw,22px)">${esc(activeAds[0].headline)}</h2>
+              <p class="text-sm mt-1" style="color:#CBD5E1">${esc(activeAds[0].bizName)} • ${esc(activeAds[0].targetCity)}</p>
+            </div>
+            <button class="btn btn-primary" style="background:#fff;color:#1D4ED8" onclick="App.openBizDetail('${activeAds[0].bizId}')">${esc(activeAds[0].cta)} →</button>
+          </div>
+        ` : ''}
+
+        <!-- Categories Section -->
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">${isHi ? 'लोकप्रिय श्रेणियाँ' : 'Explore Categories'}</h2>
+            <p class="text-xs text-muted">${activeCats.length} categories available</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="App.navCustomer('categories')">View All →</button>
+        </div>
+        <div class="cat-grid">
+          ${activeCats.slice(0, 9).map(c => `
+            <div class="cat-card" onclick="App.navCustomer('search', {catId:'${c.id}', q:''})">
+              <div class="cat-icon-box" style="background:${c.color}">${c.icon}</div>
+              <div class="cat-name">${esc(c.name)}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Featured Businesses -->
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">⭐ Featured Businesses</h2>
+            <p class="text-xs text-muted">Top verified &amp; promoted partners</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="App.navCustomer('search', {filter:'featured', catId:'', q:''})">See All</button>
+        </div>
+        <div class="h-scroll">
+          ${featured.map(b => this.renderBizCard(b)).join('')}
+        </div>
+
+        <!-- Popular Nearby -->
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">📍 Popular Near You</h2>
+            <p class="text-xs text-muted">Closest verified businesses in ${esc(Session.location)}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="App.navCustomer('search', {filter:'all', catId:'', q:''})">Explore Map 🗺️</button>
+        </div>
+        <div class="biz-grid">
+          ${nearby.map(b => this.renderBizCard(b)).join('')}
+        </div>
+
+        <!-- Top Rated -->
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🏆 Top Rated Businesses</h2>
+            <p class="text-xs text-muted">Highest customer satisfaction scores</p>
+          </div>
+        </div>
+        <div class="h-scroll">
+          ${topRated.map(b => this.renderBizCard(b)).join('')}
+        </div>
+
+        <!-- Trending Services & Special Offers -->
+        <div class="grid-2 mt-4">
+          <div class="card" style="padding:18px">
+            <h3 class="font-bold mb-2">🔥 Trending Services</h3>
+            <div class="flex wrap gap-2">
+              ${['Foam-Jet AC Service', 'Full Body Health Checkup', 'Keratin Hair Therapy', 'Modular Kitchen Setup', 'Car Periodic Service', 'Full Stack Bootcamp'].map(srv =>
+                `<button class="btn btn-outline btn-sm" onclick="App.executeSearch('${srv}')">${srv}</button>`
+              ).join('')}
+            </div>
+          </div>
+          <div class="card" style="padding:18px;background:linear-gradient(135deg,#EFF6FF,#FFFFFF)">
+            <h3 class="font-bold mb-2">🎁 Special Offers &amp; Coupons</h3>
+            <div class="flex flex-col gap-2">
+              ${Store.data.coupons.filter(c => c.active).map(c => `
+                <div class="flex justify-between items-center gap-2" style="background:#fff;padding:10px 12px;border-radius:10px;border:1px dashed var(--primary)">
+                  <div style="min-width:0"><strong style="color:var(--primary)">${c.code}</strong> <span class="text-xs text-muted">(${c.discountPct}% OFF ${c.target})</span></div>
+                  <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard?.writeText('${c.code}');toast('Coupon ${c.code} copied!','success')">Copy</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Recently Added & Recommended -->
+        <div class="section-head">
+          <h2 class="section-title">✨ Recently Added &amp; Recommended</h2>
+        </div>
+        <div class="biz-grid">
+          ${recent.map(b => this.renderBizCard(b)).join('')}
+        </div>
+
+        <!-- Business Owner CTA -->
+        <div class="card mt-4" style="padding:22px;background:linear-gradient(120deg,#0F172A,#1E3A8A);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+          <div>
+            <span class="badge badge-blue">FOR BUSINESS OWNERS</span>
+            <h3 class="font-bold mt-2" style="font-size:clamp(18px,3.5vw,20px)">Grow Your Local Business on LOCALHUB</h3>
+            <p class="text-sm mt-1" style="color:#CBD5E1">Register your shop or service, receive instant customer enquiries, and boost visibility.</p>
+          </div>
+          <button class="btn btn-primary" style="background:#F59E0B;color:#0F172A" onclick="App.openBusinessPortal()">Register Your Business Free →</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderBizCard(b) {
+    const cat = getCat(b.catId);
+    const { avg, count } = getBizRating(b.id);
+    const isFav = Session.favourites.includes(b.id);
+    const isCompare = Session.compareList.includes(b.id);
+    const cover = makeCoverSVG(b.name, b.emoji || cat.icon, b.c1 || '#2563EB', b.c2 || '#1E3A8A');
+
+    return `
+      <div class="biz-card">
+        <div class="biz-cover" onclick="App.openBizDetail('${b.id}')">
+          <img src="${cover}" alt="${esc(b.name)}"/>
+          <div class="biz-top-tags">
+            <div class="flex gap-1 wrap">
+              ${b.featured ? `<span class="badge badge-amber">⭐ Featured</span>` : ''}
+              ${b.verified ? `<span class="badge badge-blue">✓ Verified</span>` : ''}
+            </div>
+            <button class="fav-btn" onclick="event.stopPropagation();App.toggleFav('${b.id}')" title="Save Favourite">
+              ${isFav ? '❤️' : '🤍'}
+            </button>
+          </div>
+          <div class="biz-logo-badge">${b.emoji || cat.icon}</div>
+        </div>
+        <div class="biz-body">
+          <div class="biz-title-row">
+            <div class="biz-name" onclick="App.openBizDetail('${b.id}')">${esc(b.name)}</div>
+            <div class="rating-pill">★ ${avg} <span style="font-weight:400;opacity:0.85">(${count})</span></div>
+          </div>
+          <div class="biz-meta">
+            <span class="badge badge-slate">${esc(cat.name)}</span>
+            <span>• 📍 ${b.distance} km</span>
+            <span class="badge ${b.openNow ? 'badge-green' : 'badge-red'}">${b.openNow ? 'Open Now' : 'Closed'}</span>
+          </div>
+          <p class="text-xs text-muted mt-2">${esc(b.address)}, ${esc(b.city)}</p>
+          <div class="flex justify-between items-center gap-2 mt-2">
+            <span class="text-xs font-semibold" style="color:var(--primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${b.offers?.[0] ? '🏷️ ' + esc(b.offers[0]) : esc(b.hours)}</span>
+            <button class="btn btn-xs btn-outline" style="flex-shrink:0" onclick="App.toggleCompare('${b.id}')">${isCompare ? '✓ Comparing' : '+ Compare'}</button>
+          </div>
+          <div class="biz-actions">
+            <button class="btn btn-secondary btn-sm" onclick="App.callBiz('${b.id}')">📞 Call</button>
+            <button class="btn btn-success btn-sm" onclick="App.waBiz('${b.id}')">💬 WhatsApp</button>
+            <button class="btn btn-primary btn-sm" onclick="App.openBizDetail('${b.id}')">Details</button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  /* ---------------- SEARCH & SUGGESTIONS ---------------- */
+  handleLiveSuggest(val) {
+    const box = document.getElementById('search-suggestions');
+    if (!box) return;
+    const q = val.trim().toLowerCase();
+    if (!q) { box.classList.add('hidden'); return; }
+
+    const cats = Store.data.categories.filter(c => c.active && c.name.toLowerCase().includes(q)).slice(0, 3);
+    const bizs = getApprovedBusinesses().filter(b =>
+      b.name.toLowerCase().includes(q) ||
+      b.subcat.toLowerCase().includes(q) ||
+      b.services.some(s => s.name.toLowerCase().includes(q)) ||
+      b.city.toLowerCase().includes(q) ||
+      b.pin.includes(q)
+    ).slice(0, 5);
+
+    if (!cats.length && !bizs.length) {
+      box.innerHTML = `<div class="suggestion-item" onclick="App.executeSearch('${esc(val)}')"><span>Search "${esc(val)}" across all businesses</span><span>→</span></div>`;
+    } else {
+      box.innerHTML =
+        cats.map(c => `<div class="suggestion-item" onclick="App.navCustomer('search',{catId:'${c.id}',q:''})"><span>${c.icon} <strong>${esc(c.name)}</strong></span><span class="badge badge-blue">Category</span></div>`).join('') +
+        bizs.map(b => `<div class="suggestion-item" onclick="App.openBizDetail('${b.id}')"><span>${b.emoji} <strong>${esc(b.name)}</strong> <span class="text-xs text-muted">• ${esc(b.address)}</span></span><span class="badge badge-green">Business</span></div>`).join('');
+    }
+    box.classList.remove('hidden');
+  },
+
+  executeSearch(query) {
+    const q = (query || '').trim();
+    if (q && !Session.recentSearches.includes(q)) {
+      Session.recentSearches.unshift(q);
+      Session.recentSearches = Session.recentSearches.slice(0, 8);
+      Session.savePrefs();
+    }
+    this.navCustomer('search', { q, catId: '' });
+  },
+
+  startVoiceSearch(inputId) {
+    const btn = document.getElementById('voice-btn-home') || document.getElementById('voice-btn-page');
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'en-IN';
+        if (btn) btn.classList.add('listening');
+        toast('Listening... Speak a business or service name', 'info');
+        rec.onresult = (e) => {
+          const transcript = e.results[0][0].transcript;
+          const inp = document.getElementById(inputId);
+          if (inp) inp.value = transcript;
+          if (btn) btn.classList.remove('listening');
+          this.executeSearch(transcript);
+        };
+        rec.onerror = () => {
+          if (btn) btn.classList.remove('listening');
+          this.simulateVoiceFallback(inputId);
+        };
+        rec.start();
+        return;
+      } catch (e) {}
+    }
+    this.simulateVoiceFallback(inputId);
+  },
+
+  simulateVoiceFallback(inputId) {
+    const samples = ['Spice Garden', 'AC Repair', 'Multi-Specialty Clinic', 'Salon'];
+    const pick = samples[Math.floor(Math.random() * samples.length)];
+    toast(`Voice Search captured: "${pick}"`, 'success');
+    const inp = document.getElementById(inputId);
+    if (inp) inp.value = pick;
+    this.executeSearch(pick);
+  },
+
+  /* ---------------- CATEGORIES PAGE ---------------- */
+  renderCategoriesPage() {
+    const cats = Store.data.categories.filter(c => c.active).sort((a, b) => a.order - b.order);
+    return `
+      <div class="container mt-3">
+        <div class="flex justify-between items-center wrap gap-2 mb-3">
+          <div>
+            <h1 class="section-title">All Business Categories</h1>
+            <p class="text-sm text-muted">Browse ${cats.length} verified categories &amp; subcategories</p>
+          </div>
+          <input type="text" class="form-control responsive-filter-input" placeholder="Filter categories..." oninput="App.filterCatsDOM(this.value)"/>
+        </div>
+        <div class="grid-3" id="all-cats-grid">
+          ${cats.map(c => {
+            const count = getApprovedBusinesses().filter(b => b.catId === c.id).length;
+            return `
+              <div class="card cat-filter-item" data-name="${esc(c.name.toLowerCase())}" style="padding:16px;cursor:pointer" onclick="App.navCustomer('search',{catId:'${c.id}',q:''})">
+                <div class="flex items-center gap-3">
+                  <div class="cat-icon-box" style="background:${c.color};flex-shrink:0">${c.icon}</div>
+                  <div style="min-width:0">
+                    <h3 class="font-bold">${esc(c.name)}</h3>
+                    <p class="text-xs text-muted">${esc(c.desc)}</p>
+                    <span class="badge badge-blue mt-1">${count} Live Listings</span>
+                  </div>
+                </div>
+                <div class="flex wrap gap-1 mt-3">
+                  ${(c.subs || []).map(sub => `<span class="badge badge-slate" onclick="event.stopPropagation();App.executeSearch('${esc(sub)}')">${esc(sub)}</span>`).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  filterCatsDOM(val) {
+    const q = val.toLowerCase();
+    document.querySelectorAll('.cat-filter-item').forEach(el => {
+      el.classList.toggle('hidden', !el.dataset.name.includes(q));
+    });
+  },
+
+  /* ---------------- SEARCH & MAP PAGE ---------------- */
+  renderSearchPage() {
+    const s = this.searchState;
+    const q = s.q.toLowerCase();
+    let list = getApprovedBusinesses().filter(b => {
+      const cat = getCat(b.catId);
+      const matchQ = !q ||
+        b.name.toLowerCase().includes(q) ||
+        cat.name.toLowerCase().includes(q) ||
+        b.subcat.toLowerCase().includes(q) ||
+        b.address.toLowerCase().includes(q) ||
+        b.city.toLowerCase().includes(q) ||
+        b.pin.includes(q) ||
+        b.services.some(sv => sv.name.toLowerCase().includes(q));
+      const matchCat = !s.catId || b.catId === s.catId;
+      const matchPrice = !s.price || b.priceRange === s.price;
+      let matchFilter = true;
+      if (s.filter === 'verified') matchFilter = b.verified;
+      else if (s.filter === 'open') matchFilter = b.openNow;
+      else if (s.filter === 'rated') matchFilter = Number(getBizRating(b.id).avg) >= 4.5;
+      else if (s.filter === 'featured') matchFilter = b.featured;
+      return matchQ && matchCat && matchPrice && matchFilter;
+    });
+
+    if (s.sort === 'distance') list.sort((a, b) => a.distance - b.distance);
+    else if (s.sort === 'rating') list.sort((a, b) => Number(getBizRating(b.id).avg) - Number(getBizRating(a.id).avg));
+    else if (s.sort === 'popular') list.sort((a, b) => b.views - a.views);
+    else if (s.sort === 'recent') list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    else {
+      const prio = { platinum: 4, gold: 3, silver: 2, free: 1 };
+      list.sort((a, b) => (prio[b.planId] || 1) - (prio[a.planId] || 1));
+    }
+
+    const cats = Store.data.categories.filter(c => c.active);
+    return `
+      <div class="container mt-3">
+        <div class="card" style="padding:14px">
+          <div class="flex gap-2 wrap">
+            <input type="text" id="page-search-input" class="form-control" style="flex:1 1 200px" value="${esc(s.q)}"
+              placeholder="Search business, service, area, PIN code..."
+              onkeydown="if(event.key==='Enter'){App.searchState.q=this.value;App.renderCustomerView()}" />
+            <div class="flex gap-2 wrap" style="flex:0 0 auto">
+              <button class="voice-btn" id="voice-btn-page" onclick="App.startVoiceSearch('page-search-input')">🎤</button>
+              <button class="btn btn-primary" onclick="App.searchState.q=document.getElementById('page-search-input').value;App.renderCustomerView()">Search</button>
+              <button class="btn ${s.mapMode ? 'btn-dark' : 'btn-outline'}" onclick="App.searchState.mapMode=!App.searchState.mapMode;App.renderCustomerView()">
+                ${s.mapMode ? '📋 List' : '🗺️ Map'}
+              </button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 wrap mt-3 items-center">
+            <select class="form-control search-filter-select" style="width:auto;min-height:38px;padding:7px 10px;font-size:13px" onchange="App.searchState.catId=this.value;App.renderCustomerView()">
+              <option value="">All Categories</option>
+              ${cats.map(c => `<option value="${c.id}" ${s.catId === c.id ? 'selected' : ''}>${c.icon} ${esc(c.name)}</option>`).join('')}
+            </select>
+            <select class="form-control search-filter-select" style="width:auto;min-height:38px;padding:7px 10px;font-size:13px" onchange="App.searchState.price=this.value;App.renderCustomerView()">
+              <option value="">Any Price</option>
+              <option value="₹" ${s.price==='₹'?'selected':''}>₹ Budget</option>
+              <option value="₹₹" ${s.price==='₹₹'?'selected':''}>₹₹ Moderate</option>
+              <option value="₹₹₹" ${s.price==='₹₹₹'?'selected':''}>₹₹₹ Premium</option>
+            </select>
+            <select class="form-control search-filter-select" style="width:auto;min-height:38px;padding:7px 10px;font-size:13px" onchange="App.searchState.sort=this.value;App.renderCustomerView()">
+              <option value="relevance" ${s.sort==='relevance'?'selected':''}>Sort: Relevance</option>
+              <option value="distance" ${s.sort==='distance'?'selected':''}>Nearest First</option>
+              <option value="rating" ${s.sort==='rating'?'selected':''}>Highest Rating</option>
+              <option value="popular" ${s.sort==='popular'?'selected':''}>Most Popular</option>
+              <option value="recent" ${s.sort==='recent'?'selected':''}>Recently Added</option>
+            </select>
+            ${Session.compareList.length ? `<button class="btn btn-secondary btn-sm" onclick="App.openCompareModal()">⚖️ Compare (${Session.compareList.length})</button>` : ''}
+          </div>
+
+          <div class="flex gap-2 wrap mt-2">
+            ${[['all','All'],['verified','✓ Verified'],['open','🟢 Open Now'],['rated','★ 4.5+ Rated'],['featured','⭐ Featured']].map(([k, lbl]) => `
+              <button class="btn btn-xs ${s.filter === k ? 'btn-primary' : 'btn-outline'}" onclick="App.searchState.filter='${k}';App.renderCustomerView()">${lbl}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-3 mb-2 wrap gap-2">
+          <p class="text-sm font-semibold">${list.length} business(es) found ${s.q ? `for "${esc(s.q)}"` : ''}</p>
+          ${(s.q || s.catId || s.filter !== 'all' || s.price) ? `<button class="btn btn-xs btn-danger" onclick="App.searchState={q:'',catId:'',filter:'all',sort:'relevance',price:'',mapMode:false};App.renderCustomerView()">Clear Filters</button>` : ''}
+        </div>
+
+        ${s.mapMode ? this.renderInteractiveMap(list) : `
+          <div class="biz-grid">
+            ${list.length ? list.map(b => this.renderBizCard(b)).join('') : `
+              <div class="card" style="padding:40px;text-align:center;grid-column:1/-1">
+                <h3>No matching businesses found</h3>
+                <p class="text-sm text-muted mt-1">Try searching another keyword, area, or clearing filters.</p>
+              </div>
+            `}
+          </div>
+        `}
+      </div>
+    `;
+  },
+
+  renderInteractiveMap(list) {
+    return `
+      <div class="map-split-grid">
+        <div class="map-canvas">
+          <div class="map-road" style="top:35%;left:0;right:0;height:14px"></div>
+          <div class="map-road" style="top:70%;left:0;right:0;height:10px"></div>
+          <div class="map-road" style="left:45%;top:0;bottom:0;width:14px"></div>
+          <div style="position:absolute;top:12px;left:12px;background:#fff;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;box-shadow:var(--shadow)">📍 ${esc(Session.location)} • Interactive Radar</div>
+          ${list.map(b => `
+            <button class="map-pin" style="left:${b.mapX}%;top:${b.mapY}%" onclick="App.selectMapPin('${b.id}')">
+              ${b.emoji} ${esc(b.name.slice(0,14))} • ★${getBizRating(b.id).avg}
+            </button>
+          `).join('')}
+        </div>
+        <div class="card" style="padding:16px;min-height:260px;max-height:410px;overflow-y:auto" id="map-detail-pane">
+          <h4 class="font-bold">Select a Pin on Map</h4>
+          <p class="text-xs text-muted mt-1">Tap any business marker to preview quick details, distance, and contact options.</p>
+          <div class="flex flex-col gap-2 mt-3">
+            ${list.slice(0, 5).map(b => `
+              <div class="card" style="padding:10px;cursor:pointer" onclick="App.selectMapPin('${b.id}')">
+                <div class="font-semibold text-sm">${b.emoji} ${esc(b.name)}</div>
+                <div class="text-xs text-muted">${b.distance} km • ★ ${getBizRating(b.id).avg}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  selectMapPin(bizId) {
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    if (!b) return;
+    const pane = document.getElementById('map-detail-pane');
+    if (pane) {
+      pane.innerHTML = `
+        <span class="badge badge-blue">${esc(getCat(b.catId).name)}</span>
+        <h3 class="font-bold mt-2">${b.emoji} ${esc(b.name)}</h3>
+        <p class="text-xs text-muted mt-1">${esc(b.address)}, ${esc(b.city)}</p>
+        <div class="mt-2 flex gap-2 items-center">
+          <span class="rating-pill">★ ${getBizRating(b.id).avg}</span>
+          <span class="text-xs font-semibold">📍 ${b.distance} km away</span>
+        </div>
+        <p class="text-sm mt-2">${esc(b.desc)}</p>
+        <div class="flex flex-col gap-2 mt-3">
+          <button class="btn btn-primary btn-sm" onclick="App.openBizDetail('${b.id}')">View Full Profile</button>
+          <button class="btn btn-secondary btn-sm" onclick="App.callBiz('${b.id}')">📞 ${esc(b.phone)}</button>
+          <button class="btn btn-success btn-sm" onclick="App.waBiz('${b.id}')">💬 WhatsApp Now</button>
+        </div>
+      `;
+    }
+  },
+
+  /* ---------------- BUSINESS DETAILS MODAL ---------------- */
+  openBizDetail(bizId) {
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    if (!b) return;
+    b.views = (b.views || 0) + 1;
+    Store.save();
+
+    if (!Session.recentlyViewed.includes(bizId)) {
+      Session.recentlyViewed.unshift(bizId);
+      Session.recentlyViewed = Session.recentlyViewed.slice(0, 6);
+      Session.savePrefs();
+    }
+
+    const cat = getCat(b.catId);
+    const { avg, count } = getBizRating(b.id);
+    const revs = Store.data.reviews.filter(r => r.bizId === b.id && r.status === 'Approved');
+    const cover = makeCoverSVG(b.name, b.emoji || cat.icon, b.c1 || '#2563EB', b.c2 || '#1E3A8A');
+    const isFav = Session.favourites.includes(b.id);
+
+    openModal(`${b.emoji} ${esc(b.name)}`, `
+      <div style="margin:-20px -20px 18px;position:relative">
+        <img src="${cover}" style="width:100%;height:190px;object-fit:cover"/>
+        <div style="position:absolute;bottom:12px;left:16px;display:flex;gap:8px;flex-wrap:wrap">
+          ${b.verified ? `<span class="badge badge-blue">✓ Verified Business</span>` : ''}
+          ${b.featured ? `<span class="badge badge-amber">⭐ Featured</span>` : ''}
+          <span class="badge ${b.openNow ? 'badge-green' : 'badge-red'}">${b.openNow ? 'Open Now' : 'Closed'}</span>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-start wrap gap-2">
+        <div>
+          <span class="badge badge-slate">${esc(cat.name)} › ${esc(b.subcat)}</span>
+          <h2 class="font-bold mt-1" style="font-size:20px">${esc(b.name)}</h2>
+          <p class="text-sm text-muted">📍 ${esc(b.address)}, ${esc(b.city)} - ${esc(b.pin)} (${b.distance} km)</p>
+        </div>
+        <div>
+          <div class="rating-pill" style="font-size:14px;padding:5px 12px">★ ${avg} (${count} Reviews)</div>
+          <div class="text-xs text-muted mt-1">👁️ ${b.views} Profile Views</div>
+        </div>
+      </div>
+
+      <div class="flex wrap gap-2 mt-3">
+        <button class="btn btn-primary btn-sm" onclick="App.callBiz('${b.id}')">📞 Call Now</button>
+        <button class="btn btn-success btn-sm" onclick="App.waBiz('${b.id}')">💬 WhatsApp</button>
+        <button class="btn btn-secondary btn-sm" onclick="App.openEnquiryModal('${b.id}')">📩 Send Enquiry</button>
+        <button class="btn btn-outline btn-sm" onclick="toast('Opening Google Maps Directions to ${esc(b.address)}','info')">🗺️ Directions</button>
+        <button class="btn btn-outline btn-sm" onclick="App.toggleFav('${b.id}');App.openBizDetail('${b.id}')">${isFav ? '❤️ Saved' : '🤍 Save'}</button>
+        <button class="btn btn-outline btn-sm" onclick="App.openQRModal('${b.id}')">📱 QR Profile</button>
+        <button class="btn btn-outline btn-sm" onclick="navigator.clipboard?.writeText(location.href);toast('Business link copied!','success')">🔗 Share</button>
+      </div>
+
+      <p class="text-sm mt-3" style="background:#F8FAFC;padding:12px;border-radius:10px">${esc(b.desc)}</p>
+
+      <div class="grid-2 mt-3">
+        <div class="card" style="padding:14px">
+          <h4 class="font-bold mb-2">📞 Contact &amp; Info</h4>
+          <div class="text-sm flex flex-col gap-1">
+            <div><strong>Phone:</strong> ${esc(b.phone)}</div>
+            <div><strong>Email:</strong> ${esc(b.email || 'N/A')}</div>
+            <div><strong>Website:</strong> ${esc(b.website || 'N/A')}</div>
+            <div><strong>Hours:</strong> ${esc(b.hours)}</div>
+            ${b.gst ? `<div><strong>GSTIN:</strong> ${esc(b.gst)}</div>` : ''}
+          </div>
+        </div>
+        <div class="card" style="padding:14px">
+          <h4 class="font-bold mb-2">🕒 Weekly Schedule</h4>
+          <div class="grid-2 text-xs" style="gap:4px">
+            ${Object.entries(b.schedule || {}).map(([d, h]) => `<div><strong>${d}:</strong> ${esc(h)}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      ${(b.offers && b.offers.length) ? `
+        <div class="mt-3" style="background:#FEF3C7;padding:12px 16px;border-radius:12px">
+          <strong class="text-sm">🏷️ Active Offers:</strong>
+          <ul class="text-sm mt-1" style="padding-left:18px">${b.offers.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+        </div>
+      ` : ''}
+
+      <div class="grid-2 mt-3">
+        <div class="card" style="padding:14px">
+          <h4 class="font-bold mb-2">🛠️ Services &amp; Pricing</h4>
+          ${(b.services && b.services.length) ? b.services.map(s => `
+            <div class="flex justify-between text-sm" style="padding:6px 0;border-bottom:1px solid #F1F5F9">
+              <span>${esc(s.name)}</span><strong>${esc(s.price)}</strong>
+            </div>
+          `).join('') : '<p class="text-xs text-muted">No services listed</p>'}
+        </div>
+        <div class="card" style="padding:14px">
+          <h4 class="font-bold mb-2">📦 Products</h4>
+          ${(b.products && b.products.length) ? b.products.map(p => `
+            <div class="flex justify-between text-sm" style="padding:6px 0;border-bottom:1px solid #F1F5F9">
+              <span>${esc(p.name)}</span><strong>${esc(p.price)}</strong>
+            </div>
+          `).join('') : '<p class="text-xs text-muted">No products listed</p>'}
+        </div>
+      </div>
+
+      ${(b.faqs && b.faqs.length) ? `
+        <div class="card mt-3" style="padding:14px">
+          <h4 class="font-bold mb-2">❓ Frequently Asked Questions</h4>
+          ${b.faqs.map(f => `<div class="mb-2"><div class="font-semibold text-sm">Q: ${esc(f.q)}</div><div class="text-xs text-muted">A: ${esc(f.a)}</div></div>`).join('')}
+        </div>
+      ` : ''}
+
+      <div class="card mt-3" style="padding:16px">
+        <div class="flex justify-between items-center mb-2 wrap gap-2">
+          <h4 class="font-bold">⭐ Customer Reviews (${revs.length})</h4>
+          <button class="btn btn-primary btn-xs" onclick="App.openReviewModal('${b.id}')">+ Write Review</button>
+        </div>
+        ${revs.length ? revs.map(r => {
+          const isMine = Session.customerUser && r.userId === Session.customerUser.id;
+          return `
+            <div style="padding:10px 0;border-bottom:1px solid #F1F5F9">
+              <div class="flex justify-between items-center wrap gap-2">
+                <div><strong>${esc(r.userName)}</strong> <span class="badge badge-green">★ ${r.rating}</span> ${r.photo ? '<span class="badge badge-slate">📷 Photo</span>' : ''}</div>
+                <div class="flex gap-1 items-center">
+                  <span class="text-xs text-muted">${r.date}</span>
+                  ${isMine ? `<button class="btn btn-xs btn-outline" onclick="App.openReviewModal('${b.id}','${r.id}')">Edit</button>` : ''}
+                  <button class="btn btn-xs btn-danger" onclick="App.reportReview('${r.id}')">🚩 Report</button>
+                </div>
+              </div>
+              <p class="text-sm mt-1">${esc(r.text)}</p>
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-muted">Be the first to review this business!</p>'}
+      </div>
+    `, 'modal-lg');
+  },
+
+  openQRModal(bizId) {
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    if (!b) return;
+    let cells = '';
+    for (let y = 0; y < 11; y++) {
+      for (let x = 0; x < 11; x++) {
+        const corner = (x < 3 && y < 3) || (x > 7 && y < 3) || (x < 3 && y > 7);
+        const hash = ((x * 7 + y * 13 + b.id.charCodeAt(b.id.length - 1)) % 3 === 0);
+        if (corner || hash) cells += `<rect x="${x*14}" y="${y*14}" width="12" height="12" rx="2" fill="#0F172A"/>`;
+      }
+    }
+    openModal('QR Business Profile', `
+      <div class="flex flex-col items-center text-center">
+        <div style="padding:18px;border:2px solid var(--border);border-radius:16px;background:#fff">
+          <svg width="154" height="154" viewBox="0 0 154 154">${cells}</svg>
+        </div>
+        <h3 class="font-bold mt-3">${esc(b.name)}</h3>
+        <p class="text-xs text-muted">${esc(b.address)}, ${esc(b.city)}</p>
+        <p class="text-xs mt-2" style="color:var(--primary)">Scan to view contact details, offers &amp; reviews on LOCALHUB</p>
+        <button class="btn btn-primary btn-sm mt-3" onclick="App.openBizDetail('${b.id}')">← Back to Business</button>
+      </div>
+    `, 'modal-sm');
+  },
+
+  callBiz(bizId) {
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    if (!b) return;
+    b.calls = (b.calls || 0) + 1;
+    Store.save();
+    toast(`Calling ${b.name} at ${b.phone}...`, 'success');
+  },
+
+  waBiz(bizId) {
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    if (!b) return;
+    b.waClicks = (b.waClicks || 0) + 1;
+    Store.save();
+    toast(`Opening WhatsApp chat with ${b.name} (${b.whatsapp})`, 'success');
+  },
+
+  toggleFav(bizId) {
+    const idx = Session.favourites.indexOf(bizId);
+    if (idx >= 0) { Session.favourites.splice(idx, 1); toast('Removed from favourites', 'info'); }
+    else { Session.favourites.push(bizId); toast('Saved to favourites!', 'success'); }
+    Session.savePrefs();
+    if (this.view === 'home' || this.view === 'search' || this.view === 'profile') this.renderCustomerView();
+  },
+
+  toggleCompare(bizId) {
+    const idx = Session.compareList.indexOf(bizId);
+    if (idx >= 0) Session.compareList.splice(idx, 1);
+    else {
+      if (Session.compareList.length >= 3) { toast('Compare up to 3 businesses at a time', 'error'); return; }
+      Session.compareList.push(bizId);
+    }
+    Session.savePrefs();
+    this.renderCustomerView();
+  },
+
+  openCompareModal() {
+    const items = Session.compareList.map(id => Store.data.businesses.find(b => b.id === id)).filter(Boolean);
+    if (!items.length) {
+      openModal('Compare Businesses', `<p class="text-sm text-muted">Click "+ Compare" on any 2 or 3 business cards in Search to compare ratings, pricing, hours, and services side by side.</p>`, 'modal-sm');
+      return;
+    }
+    openModal('⚖️ Business Comparison', `
+      <div class="table-wrap">
+        <table>
+          <tr><th>Feature</th>${items.map(b => `<th>${b.emoji} ${esc(b.name)}</th>`).join('')}</tr>
+          <tr><td>Rating</td>${items.map(b => `<td>★ ${getBizRating(b.id).avg} (${getBizRating(b.id).count})</td>`).join('')}</tr>
+          <tr><td>Verified</td>${items.map(b => `<td>${b.verified ? '✅ Yes' : 'No'}</td>`).join('')}</tr>
+          <tr><td>Distance</td>${items.map(b => `<td>${b.distance} km</td>`).join('')}</tr>
+          <tr><td>Price Range</td>${items.map(b => `<td>${b.priceRange}</td>`).join('')}</tr>
+          <tr><td>Hours</td>${items.map(b => `<td>${esc(b.hours)}</td>`).join('')}</tr>
+          <tr><td>Top Offer</td>${items.map(b => `<td>${esc(b.offers?.[0] || '—')}</td>`).join('')}</tr>
+          <tr><td>Action</td>${items.map(b => `<td><button class="btn btn-xs btn-primary" onclick="App.openEnquiryModal('${b.id}')">Enquire</button></td>`).join('')}</tr>
+        </table>
+      </div>
+      <div class="mt-3 text-right"><button class="btn btn-xs btn-danger" onclick="Session.compareList=[];Session.savePrefs();closeModal();App.renderCustomerView()">Clear Comparison</button></div>
+    `, 'modal-lg');
+  },
+
+  /* ---------------- ENQUIRY SYSTEM ---------------- */
+  openEnquiryModal(bizId) {
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    if (!b) return;
+    const u = Session.customerUser || { name: '', mobile: '' };
+    openModal(`📩 Send Enquiry to ${esc(b.name)}`, `
+      <form onsubmit="App.submitEnquiry(event, '${b.id}')">
+        <div class="form-group">
+          <label class="form-label">Your Name *</label>
+          <input type="text" id="enq-name" class="form-control" required value="${esc(u.name)}" placeholder="Enter full name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number *</label>
+          <input type="tel" id="enq-mobile" class="form-control" required value="${esc(u.mobile)}" placeholder="10-digit mobile number"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Required *</label>
+          <select id="enq-service" class="form-control">
+            ${(b.services || []).map(s => `<option value="${esc(s.name)}">${esc(s.name)} (${esc(s.price)})</option>`).join('')}
+            <option value="General Enquiry">General Enquiry / Quote</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Area / Location</label>
+          <input type="text" id="enq-loc" class="form-control" value="${esc(Session.location)}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message / Requirement Details *</label>
+          <textarea id="enq-msg" class="form-control" required placeholder="Describe date, timing, or specific requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Submit Enquiry Now</button>
+      </form>
+    `, 'modal-sm');
+  },
+
+  submitEnquiry(e, bizId) {
+    e.preventDefault();
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    const enq = {
+      id: 'enq-' + Date.now(),
+      bizId,
+      bizName: b.name,
+      userId: Session.customerUser?.id || 'guest',
+      customerName: document.getElementById('enq-name').value.trim(),
+      mobile: document.getElementById('enq-mobile').value.trim(),
+      service: document.getElementById('enq-service').value,
+      message: document.getElementById('enq-msg').value.trim(),
+      location: document.getElementById('enq-loc').value.trim(),
+      date: new Date().toISOString().slice(0, 10),
+      status: 'New',
+      notes: ''
+    };
+    Store.data.enquiries.unshift(enq);
+    Store.data.notifications.unshift({
+      id: 'ntf-' + Date.now(),
+      target: 'owner',
+      title: `New Enquiry: ${b.name}`,
+      msg: `${enq.customerName} enquired about ${enq.service}`,
+      time: 'Just now',
+      read: false
+    });
+    Store.save();
+    closeModal();
+    toast('Enquiry sent! Business owner will contact you shortly.', 'success');
+    if (this.view === 'enquiries') this.renderCustomerView();
+  },
+
+  renderEnquiriesPage() {
+    const uid = Session.customerUser?.id;
+    const list = Store.data.enquiries.filter(e => !uid || e.userId === uid || e.userId === 'guest');
+    return `
+      <div class="container mt-3">
+        <div class="flex justify-between items-center mb-3 wrap gap-2">
+          <div>
+            <h1 class="section-title">My Enquiries</h1>
+            <p class="text-sm text-muted">Track real-time status updates from business owners</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="App.navCustomer('search')">+ New Enquiry</button>
+        </div>
+        <div class="flex flex-col gap-3">
+          ${list.length ? list.map(e => `
+            <div class="card" style="padding:16px">
+              <div class="flex justify-between items-start wrap gap-2">
+                <div>
+                  <h3 class="font-bold">${esc(e.bizName)}</h3>
+                  <div class="text-xs text-muted">Service: <strong>${esc(e.service)}</strong> • ${e.date} • ${esc(e.location)}</div>
+                </div>
+                <span class="badge ${e.status==='Completed'?'badge-green':e.status==='Cancelled'?'badge-red':e.status==='New'?'badge-blue':'badge-amber'}">${esc(e.status)}</span>
+              </div>
+              <p class="text-sm mt-2">${esc(e.message)}</p>
+              <div class="flex gap-2 mt-3 wrap">
+                <button class="btn btn-xs btn-outline" onclick="App.openBizDetail('${e.bizId}')">View Business</button>
+                ${e.status === 'New' ? `<button class="btn btn-xs btn-danger" onclick="App.cancelEnquiry('${e.id}')">Cancel Enquiry</button>` : ''}
+              </div>
+            </div>
+          `).join('') : '<div class="card" style="padding:36px;text-align:center">No enquiries yet. Explore businesses and send an enquiry!</div>'}
+        </div>
+      </div>
+    `;
+  },
+
+  cancelEnquiry(id) {
+    const e = Store.data.enquiries.find(x => x.id === id);
+    if (e) { e.status = 'Cancelled'; Store.save(); toast('Enquiry cancelled', 'info'); this.renderCustomerView(); }
+  },
+
+  /* ---------------- REVIEWS ---------------- */
+  openReviewModal(bizId, reviewId = '') {
+    if (!Session.customerUser) {
+      toast('Please login as Customer to write a review (or use 1-click Demo Login)', 'info');
+      this.openCustomerAuthModal();
+      return;
+    }
+    const existing = reviewId ? Store.data.reviews.find(r => r.id === reviewId) : null;
+    openModal(existing ? 'Edit Your Review' : 'Write a Review', `
+      <form onsubmit="App.submitReview(event, '${bizId}', '${reviewId}')">
+        <div class="form-group">
+          <label class="form-label">Star Rating (1 to 5)</label>
+          <select id="rev-rating" class="form-control">
+            ${[5,4,3,2,1].map(n => `<option value="${n}" ${existing && existing.rating == n ? 'selected' : ''}>${'⭐'.repeat(n)} (${n} Stars)</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Review *</label>
+          <textarea id="rev-text" class="form-control" required placeholder="Share your experience...">${existing ? esc(existing.text) : ''}</textarea>
+        </div>
+        <div class="form-group">
+          <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="rev-photo" ${existing?.photo ? 'checked' : ''}/> Attach Experience Photo (Simulated Upload)</label>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">${existing ? 'Update Review' : 'Post Review'}</button>
+      </form>
+    `, 'modal-sm');
+  },
+
+  submitReview(e, bizId, reviewId) {
+    e.preventDefault();
+    const rating = Number(document.getElementById('rev-rating').value);
+    const text = document.getElementById('rev-text').value.trim();
+    const photo = document.getElementById('rev-photo').checked;
+    if (reviewId) {
+      const r = Store.data.reviews.find(x => x.id === reviewId);
+      if (r) { r.rating = rating; r.text = text; r.photo = photo; }
+    } else {
+      Store.data.reviews.unshift({
+        id: 'rev-' + Date.now(),
+        bizId,
+        userId: Session.customerUser.id,
+        userName: Session.customerUser.name,
+        rating,
+        text,
+        photo,
+        date: new Date().toISOString().slice(0, 10),
+        reported: false,
+        status: 'Approved'
+      });
+    }
+    Store.save();
+    toast('Review saved!', 'success');
+    this.openBizDetail(bizId);
+  },
+
+  reportReview(reviewId) {
+    const r = Store.data.reviews.find(x => x.id === reviewId);
+    if (r) { r.reported = true; Store.save(); toast('Review flagged for Admin moderation', 'info'); }
+  },
+
+  /* ---------------- CUSTOMER PROFILE & AUTH ---------------- */
+  renderProfilePage() {
+    const u = Session.customerUser;
+    const favBizs = Store.data.businesses.filter(b => Session.favourites.includes(b.id));
+    const myReviews = u ? Store.data.reviews.filter(r => r.userId === u.id) : [];
+
+    return `
+      <div class="container mt-3">
+        <div class="card" style="padding:20px;background:linear-gradient(135deg,#EFF6FF,#FFFFFF)">
+          <div class="flex justify-between items-center wrap gap-3">
+            <div class="flex items-center gap-3">
+              <div style="width:58px;height:58px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex-shrink:0">
+                ${u ? esc(u.name.charAt(0)) : 'G'}
+              </div>
+              <div>
+                <h2 class="font-bold">${u ? esc(u.name) : 'Guest Explorer'}</h2>
+                <p class="text-sm text-muted">${u ? `📱 ${esc(u.mobile)} • ✉️ ${esc(u.email)}` : 'Sign in with Mobile OTP, Email or Google to sync enquiries & rewards'}</p>
+                ${u ? `<span class="badge badge-amber mt-1">🎁 Referral Code: ${esc(u.referralCode)} • ${u.rewards} Reward Points</span>` : ''}
+              </div>
+            </div>
+            <div class="flex gap-2 wrap">
+              ${u ? `<button class="btn btn-outline btn-sm" onclick="App.editCustomerProfileModal()">✏️ Edit Profile</button>
+                    <button class="btn btn-danger btn-sm" onclick="Session.customerUser=null;Session.savePrefs();App.updateHeaderState();App.renderCustomerView();toast('Logged out','info')">Logout</button>`
+                  : `<button class="btn btn-primary" onclick="App.openCustomerAuthModal()">Login / Sign Up</button>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3 mt-3">
+          <div class="card" style="padding:18px">
+            <h4 class="font-bold mb-2">❤️ Saved Favourites (${favBizs.length})</h4>
+            ${favBizs.length ? favBizs.map(b => `
+              <div class="flex justify-between items-center gap-2" style="padding:8px 0;border-bottom:1px solid #F1F5F9">
+                <span class="text-sm font-semibold" style="cursor:pointer" onclick="App.openBizDetail('${b.id}')">${b.emoji} ${esc(b.name)}</span>
+                <button class="btn btn-xs btn-danger" onclick="App.toggleFav('${b.id}')">Remove</button>
+              </div>
+            `).join('') : '<p class="text-xs text-muted">No favourites saved yet.</p>'}
+          </div>
+
+          <div class="card" style="padding:18px">
+            <h4 class="font-bold mb-2">📍 Saved Addresses &amp; Searches</h4>
+            <div class="text-xs font-semibold text-muted mb-1">Saved Addresses:</div>
+            ${(u?.addresses || ['Indiranagar, Bengaluru']).map(a => `<div class="text-sm mb-1">• ${esc(a)}</div>`).join('')}
+            <div class="text-xs font-semibold text-muted mt-3 mb-1">Recent Searches:</div>
+            <div class="flex wrap gap-1">
+              ${Session.recentSearches.map(s => `<span class="badge badge-slate" style="cursor:pointer" onclick="App.executeSearch('${esc(s)}')">${esc(s)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
+            <h4 class="font-bold mb-2">⚙️ Account &amp; Portals</h4>
+            <div class="flex flex-col gap-2">
+              <button class="btn btn-outline btn-sm" onclick="App.openNotificationsModal()">🔔 Notifications</button>
+              <button class="btn btn-outline btn-sm" onclick="App.openSupportModal()">🎧 Help &amp; Support Ticket</button>
+              <button class="btn btn-outline btn-sm" onclick="App.openCMSModal('privacy')">🔒 Privacy &amp; Terms</button>
+              <hr style="border:none;border-top:1px solid var(--border);margin:4px 0"/>
+              <button class="btn btn-primary btn-sm" onclick="App.openBusinessPortal()">🏢 Business Owner Dashboard</button>
+              <button class="btn btn-dark btn-sm" onclick="App.openAdminAuth()">🛡️ Super Admin Login</button>
+            </div>
+          </div>
+        </div>
+
+        ${myReviews.length ? `
+          <div class="card mt-3" style="padding:18px">
+            <h4 class="font-bold mb-2">⭐ My Reviews (${myReviews.length})</h4>
+            ${myReviews.map(r => {
+              const b = Store.data.businesses.find(x => x.id === r.bizId);
+              return `<div class="text-sm" style="padding:8px 0;border-bottom:1px solid #F1F5F9"><strong>${esc(b?.name || 'Business')}</strong> — ★ ${r.rating}: ${esc(r.text)}</div>`;
+            }).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  },
+
+  openCustomerAuthModal() {
+    openModal('Customer Sign In / Register', `
+      <div class="tabs">
+        <button class="tab-btn active" onclick="document.getElementById('auth-otp-box').classList.remove('hidden');document.getElementById('auth-email-box').classList.add('hidden')">Mobile + OTP</button>
+        <button class="tab-btn" onclick="document.getElementById('auth-email-box').classList.remove('hidden');document.getElementById('auth-otp-box').classList.add('hidden')">Email / Google</button>
+      </div>
+      <div id="auth-otp-box">
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" id="cust-mob" class="form-control" value="9876543210"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">OTP (Demo OTP: 1234)</label>
+          <input type="text" id="cust-otp" class="form-control" value="1234"/>
+        </div>
+        <button class="btn btn-primary w-full" onclick="App.loginCustomerOTP()">Verify &amp; Login</button>
+      </div>
+      <div id="auth-email-box" class="hidden">
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="cust-em" class="form-control" value="aarav@gmail.com"/></div>
+        <button class="btn btn-primary w-full" onclick="App.loginCustomerEmail()">Continue with Email</button>
+        <button class="btn btn-outline w-full mt-2" onclick="App.loginCustomerOTP()">🇬 Continue with Google (Demo)</button>
+      </div>
+      <p class="text-xs text-muted mt-3 text-center">Or close this dialog to continue Guest Browsing.</p>
+    `, 'modal-sm');
+  },
+
+  loginCustomerOTP() {
+    const mob = document.getElementById('cust-mob')?.value.trim() || '9876543210';
+    const otp = document.getElementById('cust-otp')?.value.trim() || '1234';
+    if (otp !== '1234') { toast('Invalid OTP! Use demo OTP 1234', 'error'); return; }
+    let user = Store.data.users.find(u => u.mobile === mob && u.role === 'customer');
+    if (!user) {
+      user = { id: 'usr-' + Date.now(), name: 'Customer ' + mob.slice(-4), mobile: mob, email: 'user@localhub.in', role: 'customer', city: 'Bengaluru', addresses: [Session.location], active: true, referralCode: 'LH' + mob.slice(-4), rewards: 100, joined: new Date().toISOString().slice(0,10) };
+      Store.data.users.push(user);
+      Store.save();
+    }
+    Session.customerUser = user;
+    Session.savePrefs();
+    closeModal();
+    this.updateHeaderState();
+    this.renderCustomerView();
+    toast(`Welcome back, ${user.name}!`, 'success');
+  },
+
+  loginCustomerEmail() {
+    const em = document.getElementById('cust-em').value.trim();
+    const user = Store.data.users.find(u => u.email === em && u.role === 'customer') || Store.data.users[0];
+    Session.customerUser = user;
+    Session.savePrefs();
+    closeModal();
+    this.updateHeaderState();
+    this.renderCustomerView();
+    toast(`Signed in as ${user.name}`, 'success');
+  },
+
+  editCustomerProfileModal() {
+    const u = Session.customerUser;
+    openModal('Edit Profile', `
+      <form onsubmit="event.preventDefault();Session.customerUser.name=document.getElementById('ep-name').value;Session.customerUser.email=document.getElementById('ep-email').value;Store.save();Session.savePrefs();closeModal();App.updateHeaderState();App.renderCustomerView();toast('Profile updated!','success')">
+        <div class="form-group"><label class="form-label">Full Name</label><input id="ep-name" class="form-control" value="${esc(u.name)}" required/></div>
+        <div class="form-group"><label class="form-label">Email</label><input id="ep-email" class="form-control" value="${esc(u.email)}" required/></div>
+        <button class="btn btn-primary w-full">Save Changes</button>
+      </form>
+    `, 'modal-sm');
+  },
+
+  /* ---------------- UTILITY MODALS ---------------- */
+  openLocationModal() {
+    const cities = ['Indiranagar, Bengaluru', 'Koramangala, Bengaluru', 'HSR Layout, Bengaluru', 'Bandra West, Mumbai', 'Connaught Place, New Delhi', 'Banjara Hills, Hyderabad', 'Kothrud, Pune', 'Malviya Nagar, Jaipur'];
+    openModal('📍 Select Your Location', `
+      <div class="form-group">
+        <label class="form-label">Enter City / Area / PIN Code</label>
+        <div class="flex gap-2">
+          <input type="text" id="custom-loc-inp" class="form-control" placeholder="e.g. Whitefield or 560066"/>
+          <button class="btn btn-primary" onclick="const v=document.getElementById('custom-loc-inp').value.trim();if(v){Session.location=v;App.updateHeaderState();closeModal();App.renderCustomerView();toast('Location set to '+v,'success')}">Set</button>
+        </div>
+      </div>
+      <div class="grid-2 mt-3">
+        ${cities.map(c => `<button class="btn btn-outline btn-sm" onclick="Session.location='${c}';App.updateHeaderState();closeModal();App.renderCustomerView();toast('Location updated!','success')">📍 ${c}</button>`).join('')}
+      </div>
+    `, 'modal-sm');
+  },
+
+  openNotificationsModal() {
+    const list = Store.data.notifications.filter(n => n.target === 'all' || n.target === 'customer');
+    list.forEach(n => n.read = true);
+    Store.save();
+    this.updateHeaderState();
+    openModal('🔔 Notifications', `
+      <div class="flex flex-col gap-2">
+        ${list.map(n => `
+          <div class="card" style="padding:12px">
+            <div class="flex justify-between"><strong>${esc(n.title)}</strong><span class="text-xs text-muted">${n.time}</span></div>
+            <p class="text-sm text-muted mt-1">${esc(n.msg)}</p>
+          </div>
+        `).join('')}
+      </div>
+    `, 'modal-sm');
+  },
+
+  openSupportModal() {
+    openModal('🎧 Help & Support', `
+      <form onsubmit="event.preventDefault();Store.data.tickets.unshift({id:'tkt-'+Date.now(),user:Session.customerUser?.name||'Guest',role:'Customer',subject:document.getElementById('sup-sub').value,status:'Open',date:new Date().toISOString().slice(0,10)});Store.save();closeModal();toast('Support ticket submitted!','success')">
+        <div class="form-group"><label class="form-label">Issue Subject</label><input id="sup-sub" class="form-control" required placeholder="Describe your issue or query..."/></div>
+        <div class="form-group"><label class="form-label">Details</label><textarea class="form-control" required></textarea></div>
+        <button class="btn btn-primary w-full">Submit Support Ticket</button>
+      </form>
+    `, 'modal-sm');
+  },
+
+  openCMSModal(key) {
+    const titles = { about: 'About LOCALHUB', privacy: 'Privacy Policy', terms: 'Terms & Conditions' };
+    openModal(titles[key] || 'Information', `<p class="text-sm" style="line-height:1.8">${esc(Store.data.cms[key])}</p>`, 'modal-sm');
+  },
+
+  changeLang(lang) {
+    Session.lang = lang;
+    this.renderCustomerView();
+    toast(lang === 'hi' ? 'Language switched to Hindi/Hinglish' : 'Language switched to English', 'info');
+  },
+
+  /* ---------------- PORTAL SWITCHERS ---------------- */
+  openBusinessPortal() {
+    if (Session.ownerUser) {
+      OwnerPanel.open();
+      return;
+    }
+    openModal('🏢 Business Owner Portal', `
+      <div class="tabs">
+        <button class="tab-btn active" onclick="document.getElementById('ow-login').classList.remove('hidden');document.getElementById('ow-reg').classList.add('hidden')">Owner Login</button>
+        <button class="tab-btn" onclick="document.getElementById('ow-reg').classList.remove('hidden');document.getElementById('ow-login').classList.add('hidden')">Register New Business</button>
+      </div>
+      <div id="ow-login">
+        <div class="form-group"><label class="form-label">Owner Email</label><input id="ow-em" class="form-control" value="owner@spicegarden.in"/></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" id="ow-pw" class="form-control" value="owner123"/></div>
+        <button class="btn btn-primary w-full" onclick="OwnerPanel.login()">Access Business Dashboard</button>
+        <p class="text-xs text-muted mt-2 text-center">Demo Owner: owner@spicegarden.in / owner123</p>
+      </div>
+      <div id="ow-reg" class="hidden">
+        <p class="text-sm text-muted mb-2">Register your business now. Listings go live immediately after Admin verification.</p>
+        <button class="btn btn-success w-full" onclick="closeModal();OwnerPanel.openRegistrationGuest()">Open Full Business Registration Form →</button>
+      </div>
+    `, 'modal-sm');
+  },
+
+  openAdminAuth() {
+    if (Session.adminUser) {
+      AdminPanel.open();
+      return;
+    }
+    openModal('🛡️ Super Admin Secure Login', `
+      <form onsubmit="event.preventDefault();AdminPanel.login()">
+        <div class="form-group"><label class="form-label">Admin Email</label><input id="adm-em" class="form-control" value="admin@localhub.in" required/></div>
+        <div class="form-group"><label class="form-label">Admin Password</label><input type="password" id="adm-pw" class="form-control" value="admin123" required/></div>
+        <button type="submit" class="btn btn-dark w-full">Unlock Super Admin Console</button>
+        <p class="text-xs text-muted mt-2 text-center">Authorized Demo Credentials: admin@localhub.in / admin123</p>
+      </form>
+    `, 'modal-sm');
+  }
+};
+
+/* ============================================================================
+   2. BUSINESS OWNER PANEL
+   ============================================================================ */
+const OwnerPanel = {
+  tab: 'dashboard',
+  selectedBizId: null,
+
+  login() {
+    const em = document.getElementById('ow-em').value.trim();
+    const pw = document.getElementById('ow-pw').value.trim();
+    const user = Store.data.users.find(u => u.email === em && (u.role === 'owner' || u.role === 'admin'));
+    if (!user || (user.password && user.password !== pw)) {
+      toast('Invalid owner credentials!', 'error');
+      return;
+    }
+    Session.ownerUser = user;
+    Session.savePrefs();
+    closeModal();
+    this.open();
+    toast(`Welcome, ${user.name}!`, 'success');
+  },
+
+  openRegistrationGuest() {
+    Session.ownerUser = { id: 'usr-owner-new-' + Date.now(), name: 'New Business Partner', email: 'partner@localhub.in', mobile: '9800000000', role: 'owner' };
+    this.tab = 'register';
+    this.open();
+  },
+
+  logout() {
+    Session.ownerUser = null;
+    Session.savePrefs();
+    App.switchToCustomer();
+    toast('Logged out from Owner Panel', 'info');
+  },
+
+  toggleSidebar() {
+    const sb = document.getElementById('owner-sidebar');
+    const bd = document.getElementById('panel-backdrop');
+    sb.classList.toggle('open');
+    bd.classList.toggle('open', sb.classList.contains('open'));
+  },
+
+  open() {
+    closePanelDrawers();
+    document.getElementById('customer-app').classList.add('hidden');
+    document.getElementById('admin-app').classList.add('hidden');
+    document.getElementById('owner-app').classList.remove('hidden');
+    document.body.classList.remove('in-customer');
+
+    const myBizs = this.getMyBusinesses();
+    if (!this.selectedBizId || !myBizs.find(b => b.id === this.selectedBizId)) {
+      this.selectedBizId = myBizs[0]?.id || null;
+    }
+    if (!myBizs.length && this.tab !== 'register') this.tab = 'register';
+
+    document.getElementById('owner-user-badge').textContent = Session.ownerUser.name;
+    this.renderMenu();
+    this.renderBizSwitcher();
+    this.renderTab();
+  },
+
+  getMyBusinesses() {
+    return Store.data.businesses.filter(b => b.ownerId === Session.ownerUser.id);
+  },
+
+  selectBusiness(id) {
+    this.selectedBizId = id;
+    this.renderTab();
+  },
+
+  renderBizSwitcher() {
+    const sel = document.getElementById('owner-biz-switcher');
+    const myBizs = this.getMyBusinesses();
+    sel.innerHTML = myBizs.length
+      ? myBizs.map(b => `<option value="${b.id}" ${b.id === this.selectedBizId ? 'selected' : ''}>${b.emoji} ${esc(b.name)} (${b.status})</option>`).join('')
+      : `<option value="">No Business Yet</option>`;
+  },
+
+  renderMenu() {
+    const items = [
+      ['dashboard', '📊', 'Dashboard & Analytics'],
+      ['profile', '🏪', 'Manage Business & Services'],
+      ['enquiries', '💬', 'Enquiry Management'],
+      ['subscription', '💳', 'Subscriptions & Plans'],
+      ['register', '➕', 'Register New Business']
+    ];
+    document.getElementById('owner-menu').innerHTML = items.map(([k, ic, lbl]) => `
+      <button class="sidebar-item ${this.tab === k ? 'active' : ''}" onclick="OwnerPanel.tab='${k}';closePanelDrawers();OwnerPanel.renderMenu();OwnerPanel.renderTab()">
+        <span>${ic}</span><span>${lbl}</span>
+      </button>
+    `).join('');
+  },
+
+  renderTab() {
+    const titles = { dashboard: 'Business Dashboard', profile: 'Edit Business, Services & Hours', enquiries: 'Customer Enquiries', subscription: 'Subscription & Razorpay Billing', register: 'Register New Business' };
+    document.getElementById('owner-page-title').textContent = titles[this.tab] || 'Owner Hub';
+    const root = document.getElementById('owner-content');
+    const b = Store.data.businesses.find(x => x.id === this.selectedBizId);
+
+    if (this.tab === 'register') { root.innerHTML = this.renderRegisterForm(); return; }
+    if (!b) { root.innerHTML = `<div class="card" style="padding:32px;text-align:center"><h3>No Business Selected</h3><button class="btn btn-primary mt-3" onclick="OwnerPanel.tab='register';OwnerPanel.renderTab()">Register Your Business</button></div>`; return; }
+
+    if (this.tab === 'dashboard') root.innerHTML = this.renderDashboard(b);
+    else if (this.tab === 'profile') root.innerHTML = this.renderManageBiz(b);
+    else if (this.tab === 'enquiries') root.innerHTML = this.renderOwnerEnquiries(b);
+    else if (this.tab === 'subscription') root.innerHTML = this.renderSubscriptions(b);
+  },
+
+  renderDashboard(b) {
+    const enqs = Store.data.enquiries.filter(e => e.bizId === b.id);
+    const revs = Store.data.reviews.filter(r => r.bizId === b.id);
+    const plan = Store.data.plans.find(p => p.id === b.planId) || Store.data.plans[0];
+    return `
+      ${b.status === 'Pending' ? `<div class="card mb-3" style="padding:14px;background:#FEF3C7;border-color:#F59E0B">⏳ <strong>Approval Pending:</strong> Your listing is currently under Super Admin review and will be publicly visible once approved.</div>` : ''}
+      ${b.status === 'Rejected' ? `<div class="card mb-3" style="padding:14px;background:#FEE2E2;border-color:#EF4444">❌ <strong>Listing Rejected:</strong> Please update your details/documents and contact support.</div>` : ''}
+
+      <div class="grid-4">
+        <div class="stat-card"><div class="stat-label">Profile Views</div><div class="stat-val">${b.views}</div></div>
+        <div class="stat-card"><div class="stat-label">Search Appearances</div><div class="stat-val">${b.searches}</div></div>
+        <div class="stat-card"><div class="stat-label">Phone Calls</div><div class="stat-val">${b.calls}</div></div>
+        <div class="stat-card"><div class="stat-label">WhatsApp Clicks</div><div class="stat-val">${b.waClicks}</div></div>
+        <div class="stat-card"><div class="stat-label">Total Enquiries</div><div class="stat-val">${enqs.length}</div></div>
+        <div class="stat-card"><div class="stat-label">Total Reviews</div><div class="stat-val">${revs.length} (★ ${getBizRating(b.id).avg})</div></div>
+        <div class="stat-card"><div class="stat-label">Current Plan</div><div class="stat-val" style="font-size:18px;color:var(--primary)">${esc(plan.name)}</div></div>
+        <div class="stat-card"><div class="stat-label">Plan Expiry</div><div class="stat-val" style="font-size:16px">${esc(b.planExpiry)}</div></div>
+      </div>
+
+      <div class="grid-2 mt-4">
+        <div class="card" style="padding:20px">
+          <h4 class="font-bold mb-2">Listing Status &amp; Quick Actions</h4>
+          <div class="flex gap-2 wrap mb-3">
+            <span class="badge ${b.status==='Approved'?'badge-green':b.status==='Pending'?'badge-amber':'badge-red'}">Status: ${b.status}</span>
+            <span class="badge ${b.verified?'badge-blue':'badge-slate'}">${b.verified ? '✓ Verified' : 'Unverified'}</span>
+            <span class="badge ${b.openNow?'badge-green':'badge-red'}">${b.openNow ? 'Open Today' : 'Holiday / Closed'}</span>
+          </div>
+          <div class="flex gap-2 wrap">
+            <button class="btn btn-outline btn-sm" onclick="OwnerPanel.toggleHoliday('${b.id}')">${b.openNow ? 'Set Holiday / Closed' : 'Mark Open Now'}</button>
+            <button class="btn btn-primary btn-sm" onclick="App.switchToCustomer();App.openBizDetail('${b.id}')">👁️ View Public Profile</button>
+          </div>
+        </div>
+        <div class="card" style="padding:20px">
+          <h4 class="font-bold mb-2">Recent Enquiries</h4>
+          ${enqs.slice(0,3).map(e => `
+            <div class="flex justify-between text-sm gap-2" style="padding:6px 0;border-bottom:1px solid #F1F5F9">
+              <span><strong>${esc(e.customerName)}</strong> • ${esc(e.service)}</span>
+              <span class="badge badge-blue">${e.status}</span>
+            </div>
+          `).join('') || '<p class="text-xs text-muted">No enquiries yet.</p>'}
+        </div>
+      </div>
+    `;
+  },
+
+  toggleHoliday(bizId) {
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    if (b) { b.openNow = !b.openNow; Store.save(); this.renderTab(); toast('Business open status updated!', 'success'); }
+  },
+
+  renderManageBiz(b) {
+    return `
+      <div class="grid-2">
+        <div class="card" style="padding:20px">
+          <h4 class="font-bold mb-3">Edit Business Profile</h4>
+          <form onsubmit="OwnerPanel.saveBizProfile(event,'${b.id}')">
+            <div class="form-group"><label class="form-label">Business Name</label><input id="ob-name" class="form-control" value="${esc(b.name)}" required/></div>
+            <div class="form-group"><label class="form-label">Description</label><textarea id="ob-desc" class="form-control">${esc(b.desc)}</textarea></div>
+            <div class="grid-2">
+              <div class="form-group"><label class="form-label">Phone</label><input id="ob-phone" class="form-control" value="${esc(b.phone)}"/></div>
+              <div class="form-group"><label class="form-label">WhatsApp</label><input id="ob-wa" class="form-control" value="${esc(b.whatsapp)}"/></div>
+            </div>
+            <div class="form-group"><label class="form-label">Address</label><input id="ob-addr" class="form-control" value="${esc(b.address)}"/></div>
+            <div class="form-group"><label class="form-label">Opening Hours</label><input id="ob-hrs" class="form-control" value="${esc(b.hours)}"/></div>
+            <button class="btn btn-primary w-full">Save Profile Changes</button>
+          </form>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="card" style="padding:20px">
+            <h4 class="font-bold mb-2">Services &amp; Pricing</h4>
+            ${(b.services||[]).map((s,i) => `
+              <div class="flex justify-between items-center text-sm gap-2" style="padding:6px 0;border-bottom:1px solid #F1F5F9">
+                <span>${esc(s.name)} — <strong>${esc(s.price)}</strong></span>
+                <button class="btn btn-xs btn-danger" onclick="OwnerPanel.delService('${b.id}',${i})">✕</button>
+              </div>
+            `).join('')}
+            <div class="flex gap-2 mt-3 wrap">
+              <input id="new-srv-name" class="form-control" style="flex:1 1 140px" placeholder="Service Name"/>
+              <input id="new-srv-price" class="form-control" style="flex:1 1 100px" placeholder="Price (e.g. ₹499)"/>
+              <button class="btn btn-secondary btn-sm" onclick="OwnerPanel.addService('${b.id}')">+ Add</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:20px">
+            <h4 class="font-bold mb-2">Promotional Offers</h4>
+            ${(b.offers||[]).map((o,i) => `
+              <div class="flex justify-between items-center text-sm gap-2" style="padding:6px 0;border-bottom:1px solid #F1F5F9">
+                <span>🏷️ ${esc(o)}</span>
+                <button class="btn btn-xs btn-danger" onclick="OwnerPanel.delOffer('${b.id}',${i})">✕</button>
+              </div>
+            `).join('')}
+            <div class="flex gap-2 mt-3 wrap">
+              <input id="new-offer-txt" class="form-control" style="flex:1 1 160px" placeholder="e.g. 15% OFF on First Visit"/>
+              <button class="btn btn-secondary btn-sm" onclick="OwnerPanel.addOffer('${b.id}')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  saveBizProfile(e, id) {
+    e.preventDefault();
+    const b = Store.data.businesses.find(x => x.id === id);
+    b.name = document.getElementById('ob-name').value;
+    b.desc = document.getElementById('ob-desc').value;
+    b.phone = document.getElementById('ob-phone').value;
+    b.whatsapp = document.getElementById('ob-wa').value;
+    b.address = document.getElementById('ob-addr').value;
+    b.hours = document.getElementById('ob-hrs').value;
+    Store.save();
+    this.renderBizSwitcher();
+    toast('Business profile updated live!', 'success');
+  },
+
+  addService(id) {
+    const n = document.getElementById('new-srv-name').value.trim();
+    const p = document.getElementById('new-srv-price').value.trim() || 'On Request';
+    if (!n) return;
+    const b = Store.data.businesses.find(x => x.id === id);
+    b.services.push({ name: n, price: p });
+    Store.save();
+    this.renderTab();
+  },
+  delService(id, idx) {
+    const b = Store.data.businesses.find(x => x.id === id);
+    b.services.splice(idx, 1);
+    Store.save();
+    this.renderTab();
+  },
+  addOffer(id) {
+    const o = document.getElementById('new-offer-txt').value.trim();
+    if (!o) return;
+    const b = Store.data.businesses.find(x => x.id === id);
+    b.offers.push(o);
+    Store.save();
+    this.renderTab();
+  },
+  delOffer(id, idx) {
+    const b = Store.data.businesses.find(x => x.id === id);
+    b.offers.splice(idx, 1);
+    Store.save();
+    this.renderTab();
+  },
+
+  renderOwnerEnquiries(b) {
+    const enqs = Store.data.enquiries.filter(e => e.bizId === b.id);
+    return `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Message</th><th>Status</th><th>Internal Notes</th></tr></thead>
+          <tbody>
+            ${enqs.length ? enqs.map(e => `
+              <tr>
+                <td>${e.date}</td>
+                <td><strong>${esc(e.customerName)}</strong><div class="text-xs text-muted">📞 ${esc(e.mobile)} • ${esc(e.location)}</div></td>
+                <td>${esc(e.service)}</td>
+                <td style="max-width:240px">${esc(e.message)}</td>
+                <td>
+                  <select class="form-control" style="min-height:36px;padding:4px 8px;font-size:12px" onchange="OwnerPanel.updateEnqStatus('${e.id}',this.value)">
+                    ${['New','Contacted','In Progress','Completed','Cancelled'].map(st => `<option ${e.status===st?'selected':''}>${st}</option>`).join('')}
+                  </select>
+                </td>
+                <td>
+                  <input class="form-control" style="min-height:36px;padding:4px 8px;font-size:12px;min-width:140px" value="${esc(e.notes)}" placeholder="Add note..." onchange="OwnerPanel.updateEnqNote('${e.id}',this.value)"/>
+                </td>
+              </tr>
+            `).join('') : '<tr><td colspan="6" class="text-center text-muted">No enquiries received yet for this business.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+  },
+
+  updateEnqStatus(id, st) {
+    const e = Store.data.enquiries.find(x => x.id === id);
+    if (e) { e.status = st; Store.save(); toast(`Enquiry marked ${st}`, 'success'); }
+  },
+  updateEnqNote(id, note) {
+    const e = Store.data.enquiries.find(x => x.id === id);
+    if (e) { e.notes = note; Store.save(); toast('Internal note saved', 'info'); }
+  },
+
+  renderSubscriptions(b) {
+    return `
+      <div class="grid-4">
+        ${Store.data.plans.map(p => {
+          const isCur = b.planId === p.id;
+          return `
+            <div class="plan-card ${p.id === 'gold' ? 'popular' : ''}">
+              <div>
+                <div class="flex justify-between items-center gap-1">
+                  <h3 class="font-bold">${esc(p.name)}</h3>
+                  ${isCur ? `<span class="badge badge-green">Current</span>` : ''}
+                </div>
+                <div class="stat-val" style="color:var(--primary)">₹${p.price} <span class="text-xs text-muted">/ ${p.durationDays}d</span></div>
+                <ul class="text-sm mt-3 flex flex-col gap-1" style="padding-left:16px">
+                  ${p.features.map(f => `<li>${esc(f)}</li>`).join('')}
+                </ul>
+              </div>
+              <button class="btn ${isCur ? 'btn-outline' : 'btn-primary'} w-full mt-4" ${isCur ? 'disabled' : ''} onclick="OwnerPanel.openRazorpay('${b.id}','${p.id}')">
+                ${isCur ? 'Active Plan' : p.price === 0 ? 'Downgrade to Free' : 'Upgrade via Razorpay'}
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  },
+
+  openRazorpay(bizId, planId) {
+    const p = Store.data.plans.find(x => x.id === planId);
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    openModal('💳 Razorpay Secure Checkout', `
+      <div class="card" style="padding:14px;background:#EFF6FF">
+        <div class="flex justify-between"><strong>${esc(b.name)}</strong><span class="badge badge-blue">${esc(p.name)}</span></div>
+        <div class="text-sm mt-1">Base Amount: <strong>₹${p.price}</strong></div>
+        <div class="text-xs text-muted">Gateway Key: ${esc(Store.data.settings.razorpayKeyId)}</div>
+      </div>
+      <div class="form-group mt-3">
+        <label class="form-label">Have a Coupon Code? (Try LOCAL20)</label>
+        <div class="flex gap-2">
+          <input id="rzp-coupon" class="form-control" placeholder="Enter coupon code"/>
+          <button class="btn btn-outline btn-sm" onclick="OwnerPanel.applyCoupon(${p.price})">Apply</button>
+        </div>
+        <div id="rzp-final-lbl" class="font-bold mt-2" style="color:var(--primary)">Payable: ₹${p.price}</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payment Method</label>
+        <select class="form-control"><option>UPI (GPay / PhonePe / Paytm)</option><option>Credit / Debit Card</option><option>NetBanking</option></select>
+      </div>
+      <button class="btn btn-success w-full" onclick="OwnerPanel.completePayment('${bizId}','${planId}')">Pay &amp; Activate Plan Instantly</button>
+    `, 'modal-sm');
+  },
+
+  _discountedPrice: null,
+  applyCoupon(base) {
+    const code = document.getElementById('rzp-coupon').value.trim().toUpperCase();
+    const c = Store.data.coupons.find(x => x.code === code && x.active);
+    if (!c) { toast('Invalid or expired coupon', 'error'); this._discountedPrice = null; return; }
+    const disc = Math.min(Math.round(base * c.discountPct / 100), c.maxDiscount);
+    this._discountedPrice = Math.max(0, base - disc);
+    document.getElementById('rzp-final-lbl').textContent = `Coupon Applied (-₹${disc}) • Payable: ₹${this._discountedPrice}`;
+    toast(`Coupon ${c.code} applied!`, 'success');
+  },
+
+  completePayment(bizId, planId) {
+    const p = Store.data.plans.find(x => x.id === planId);
+    const b = Store.data.businesses.find(x => x.id === bizId);
+    const paid = this._discountedPrice !== null ? this._discountedPrice : p.price;
+    this._discountedPrice = null;
+
+    b.planId = p.id;
+    b.featured = p.featured;
+    const exp = new Date();
+    exp.setDate(exp.getDate() + p.durationDays);
+    b.planExpiry = exp.toISOString().slice(0, 10);
+
+    Store.data.payments.unshift({
+      id: 'pay-' + Date.now(),
+      razorpayId: 'pay_RZP_' + Math.floor(100000 + Math.random() * 900000),
+      bizId: b.id,
+      bizName: b.name,
+      plan: p.name,
+      amount: paid,
+      type: 'Subscription',
+      status: 'Success',
+      date: new Date().toISOString().slice(0, 10)
+    });
+    Store.save();
+    closeModal();
+    this.renderTab();
+    toast(`Payment ₹${paid} verified! ${p.name} activated.`, 'success');
+  },
+
+  renderRegisterForm() {
+    const cats = Store.data.categories.filter(c => c.active);
+    return `
+      <div class="card" style="padding:20px;max-width:820px">
+        <h3 class="font-bold mb-1">Register Your Business on LOCALHUB</h3>
+        <p class="text-sm text-muted mb-3">All registrations start as <strong>Pending Approval</strong>. Once approved by Super Admin, your business goes live publicly.</p>
+        <form onsubmit="OwnerPanel.submitNewBusiness(event)">
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Owner Full Name *</label><input id="reg-oname" class="form-control" required value="${esc(Session.ownerUser.name)}"/></div>
+            <div class="form-group"><label class="form-label">Business Name *</label><input id="reg-bname" class="form-control" required placeholder="e.g. Royal Bakery &amp; Cafe"/></div>
+            <div class="form-group"><label class="form-label">Category *</label>
+              <select id="reg-cat" class="form-control">${cats.map(c => `<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
+            </div>
+            <div class="form-group"><label class="form-label">Subcategory</label><input id="reg-sub" class="form-control" placeholder="e.g. Bakery / Cafe" required/></div>
+            <div class="form-group"><label class="form-label">Contact Mobile *</label><input id="reg-phone" class="form-control" required placeholder="+91 98XXXXXXXX"/></div>
+            <div class="form-group"><label class="form-label">WhatsApp Number *</label><input id="reg-wa" class="form-control" required placeholder="9198XXXXXXXX"/></div>
+            <div class="form-group"><label class="form-label">City *</label><input id="reg-city" class="form-control" required value="Bengaluru"/></div>
+            <div class="form-group"><label class="form-label">PIN Code *</label><input id="reg-pin" class="form-control" required value="560038"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Complete Address *</label><input id="reg-addr" class="form-control" required placeholder="Shop No, Street, Landmark"/></div>
+          <div class="form-group"><label class="form-label">Business Description *</label><textarea id="reg-desc" class="form-control" required placeholder="Describe your products, specialties &amp; services..."></textarea></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">GST Number (Optional)</label><input id="reg-gst" class="form-control" placeholder="29XXXXX..."/></div>
+            <div class="form-group"><label class="form-label">Verification Document</label><input id="reg-doc" class="form-control" value="GST / Trade License Uploaded"/></div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Submit Business for Approval</button>
+        </form>
+      </div>
+    `;
+  },
+
+  submitNewBusiness(e) {
+    e.preventDefault();
+    const catId = document.getElementById('reg-cat').value;
+    const cat = getCat(catId);
+    const id = 'biz-' + Date.now();
+    const newBiz = {
+      id,
+      ownerId: Session.ownerUser.id,
+      name: document.getElementById('reg-bname').value.trim(),
+      catId,
+      subcat: document.getElementById('reg-sub').value.trim(),
+      desc: document.getElementById('reg-desc').value.trim(),
+      address: document.getElementById('reg-addr').value.trim(),
+      city: document.getElementById('reg-city').value.trim(),
+      state: 'Karnataka',
+      pin: document.getElementById('reg-pin').value.trim(),
+      phone: document.getElementById('reg-phone').value.trim(),
+      whatsapp: document.getElementById('reg-wa').value.trim(),
+      email: Session.ownerUser.email,
+      website: '',
+      gst: document.getElementById('reg-gst').value.trim(),
+      openNow: true,
+      hours: '9:00 AM - 9:00 PM',
+      schedule: { Mon:'9 AM - 9 PM', Tue:'9 AM - 9 PM', Wed:'9 AM - 9 PM', Thu:'9 AM - 9 PM', Fri:'9 AM - 9 PM', Sat:'9 AM - 9 PM', Sun:'10 AM - 6 PM' },
+      status: Store.data.settings.autoApprove ? 'Approved' : 'Pending',
+      verified: false,
+      featured: false,
+      planId: 'free',
+      planExpiry: '2027-11-30',
+      distance: Number((Math.random() * 4 + 0.5).toFixed(1)),
+      priceRange: '₹₹',
+      mapX: Math.floor(20 + Math.random() * 60),
+      mapY: Math.floor(20 + Math.random() * 60),
+      emoji: cat.icon,
+      c1: '#2563EB',
+      c2: '#1E3A8A',
+      views: 0, searches: 0, calls: 0, waClicks: 0,
+      createdAt: new Date().toISOString().slice(0, 10),
+      services: [{ name: 'Primary Consultation / Service', price: 'On Request' }],
+      products: [],
+      offers: [],
+      faqs: [],
+      docs: [document.getElementById('reg-doc').value]
+    };
+    Store.data.businesses.unshift(newBiz);
+    Store.data.notifications.unshift({ id:'ntf-'+Date.now(), target:'admin', title:'New Business Registration', msg:`${newBiz.name} awaiting approval`, time:'Just now', read:false });
+    Store.save();
+    this.selectedBizId = id;
+    this.tab = 'dashboard';
+    this.renderBizSwitcher();
+    this.renderMenu();
+    this.renderTab();
+    toast('Business registered! Status: Pending Approval.', 'success');
+  }
+};
+
+/* ============================================================================
+   3. SUPER ADMIN PANEL (20 MODULES)
+   ============================================================================ */
+const AdminPanel = {
+  tab: 'dashboard',
+  bizFilter: 'all',
+
+  login() {
+    const em = document.getElementById('adm-em').value.trim();
+    const pw = document.getElementById('adm-pw').value.trim();
+    const adm = Store.data.users.find(u => u.email === em && u.role === 'admin');
+    if (!adm || adm.password !== pw) {
+      toast('Invalid Super Admin credentials!', 'error');
+      return;
+    }
+    Session.adminUser = adm;
+    Session.savePrefs();
+    closeModal();
+    this.open();
+    toast('Super Admin Console unlocked', 'success');
+  },
+
+  logout() {
+    Session.adminUser = null;
+    Session.savePrefs();
+    App.switchToCustomer();
+    toast('Logged out of Super Admin', 'info');
+  },
+
+  roleSwitch(role) {
+    if (role === 'customer') App.switchToCustomer();
+    else if (role === 'owner') {
+      Session.ownerUser = Store.data.users.find(u => u.role === 'owner');
+      OwnerPanel.open();
+    }
+  },
+
+  toggleSidebar() {
+    const sb = document.getElementById('admin-sidebar');
+    const bd = document.getElementById('panel-backdrop');
+    sb.classList.toggle('open');
+    bd.classList.toggle('open', sb.classList.contains('open'));
+  },
+
+  open() {
+    closePanelDrawers();
+    document.getElementById('customer-app').classList.add('hidden');
+    document.getElementById('owner-app').classList.add('hidden');
+    document.getElementById('admin-app').classList.remove('hidden');
+    document.body.classList.remove('in-customer');
+    this.renderMenu();
+    this.renderTab();
+  },
+
+  renderMenu() {
+    const items = [
+      ['dashboard','📊','Dashboard'],
+      ['customers','👥','Customer Management'],
+      ['businesses','🏢','Business Management'],
+      ['approvals','✅','Business Approvals'],
+      ['categories','🗂️','Categories'],
+      ['subcategories','📑','Subcategories'],
+      ['enquiries','💬','Enquiry Management'],
+      ['reviews','⭐','Reviews &amp; Ratings'],
+      ['plans','💎','Subscription Plans'],
+      ['payments','💳','Payments &amp; Revenue'],
+      ['ads','📢','Advertisements'],
+      ['featured','🌟','Featured Listings'],
+      ['banners','🖼️','Banner Management'],
+      ['coupons','🎟️','Coupons &amp; Offers'],
+      ['notifications','🔔','Notifications'],
+      ['reports','📈','Reports &amp; Analytics'],
+      ['cms','📄','CMS Management'],
+      ['tickets','🎧','Support Tickets'],
+      ['staff','🛡️','Staff Management'],
+      ['settings','⚙️','App Settings']
+    ];
+    const pendingCount = Store.data.businesses.filter(b => b.status === 'Pending').length;
+    document.getElementById('admin-menu').innerHTML = items.map(([k, ic, lbl]) => `
+      <button class="sidebar-item ${this.tab === k ? 'active' : ''}" onclick="AdminPanel.tab='${k}';closePanelDrawers();AdminPanel.renderMenu();AdminPanel.renderTab()">
+        <span>${ic}</span>
+        <span style="flex:1">${lbl}</span>
+        ${k === 'approvals' && pendingCount ? `<span class="badge badge-amber">${pendingCount}</span>` : ''}
+      </button>
+    `).join('') + `<button class="sidebar-item" style="color:#FCA5A5;margin-top:8px" onclick="AdminPanel.logout()"><span>🚪</span><span>Logout</span></button>`;
+  },
+
+  renderTab() {
+    document.getElementById('admin-page-title').textContent = this.tab.toUpperCase().replace('_',' ') + ' — Admin Console';
+    const root = document.getElementById('admin-content');
+    const D = Store.data;
+
+    if (this.tab === 'dashboard') {
+      const totalRev = D.payments.filter(p => p.status === 'Success').reduce((a, b) => a + b.amount, 0);
+      const pending = D.businesses.filter(b => b.status === 'Pending').length;
+      const approved = D.businesses.filter(b => b.status === 'Approved').length;
+      const rejected = D.businesses.filter(b => b.status === 'Rejected').length;
+      const custs = D.users.filter(u => u.role === 'customer').length;
+      const owners = D.users.filter(u => u.role === 'owner').length;
+      const paidBiz = D.businesses.filter(b => b.planId !== 'free').length;
+
+      root.innerHTML = `
+        <div class="grid-4">
+          <div class="stat-card"><div class="stat-label">Total Customers</div><div class="stat-val">${custs}</div></div>
+          <div class="stat-card"><div class="stat-label">Business Owners</div><div class="stat-val">${owners}</div></div>
+          <div class="stat-card"><div class="stat-label">Total / Approved / Pending</div><div class="stat-val" style="font-size:18px">${D.businesses.length} / <span style="color:var(--success)">${approved}</span> / <span style="color:var(--warning)">${pending}</span></div></div>
+          <div class="stat-card"><div class="stat-label">Total Revenue (INR)</div><div class="stat-val" style="color:var(--primary)">₹${totalRev.toLocaleString('en-IN')}</div></div>
+          <div class="stat-card"><div class="stat-label">Active Paid Subscriptions</div><div class="stat-val">${paidBiz}</div></div>
+          <div class="stat-card"><div class="stat-label">Total Enquiries</div><div class="stat-val">${D.enquiries.length}</div></div>
+          <div class="stat-card"><div class="stat-label">Total Reviews</div><div class="stat-val">${D.reviews.length}</div></div>
+          <div class="stat-card"><div class="stat-label">Rejected Listings</div><div class="stat-val">${rejected}</div></div>
+        </div>
+
+        <div class="grid-2 mt-4">
+          <div class="card" style="padding:18px">
+            <h4 class="font-bold mb-3">📊 Monthly Revenue &amp; Growth (SVG Analytics)</h4>
+            ${this.renderBarChartSVG([
+              ['Jul', 4200], ['Aug', 6800], ['Sep', 9400], ['Oct', 12500], ['Nov', totalRev]
+            ], '#2563EB')}
+          </div>
+          <div class="card" style="padding:18px">
+            <h4 class="font-bold mb-3">📈 Category Distribution</h4>
+            ${this.renderBarChartSVG(
+              D.categories.slice(0, 6).map(c => [c.name.split(' ')[0], D.businesses.filter(b => b.catId === c.id).length * 25 + 10]),
+              '#10B981'
+            )}
+          </div>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'approvals') {
+      const pend = D.businesses.filter(b => b.status === 'Pending');
+      root.innerHTML = `
+        <h4 class="font-bold mb-3">Pending Business Approvals (${pend.length})</h4>
+        <div class="flex flex-col gap-3">
+          ${pend.length ? pend.map(b => `
+            <div class="card" style="padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+              <div>
+                <h3 class="font-bold">${b.emoji} ${esc(b.name)}</h3>
+                <p class="text-sm text-muted">${esc(getCat(b.catId).name)} • ${esc(b.address)}, ${esc(b.city)} • 📞 ${esc(b.phone)}</p>
+                <div class="text-xs mt-1">Docs: ${(b.docs||[]).map(d => `<span class="badge badge-blue">${esc(d)}</span>`).join(' ')}</div>
+              </div>
+              <div class="flex gap-2 wrap">
+                <button class="btn btn-success btn-sm" onclick="AdminPanel.setBizStatus('${b.id}','Approved',true)">✓ Approve &amp; Verify</button>
+                <button class="btn btn-primary btn-sm" onclick="AdminPanel.setBizStatus('${b.id}','Approved',false)">Approve Only</button>
+                <button class="btn btn-danger btn-sm" onclick="AdminPanel.setBizStatus('${b.id}','Rejected',false)">✕ Reject</button>
+              </div>
+            </div>
+          `).join('') : '<div class="card" style="padding:32px;text-align:center">🎉 All caught up! Zero pending approvals.</div>'}
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'businesses') {
+      const list = D.businesses.filter(b => {
+        if (this.bizFilter === 'all') return true;
+        if (['Pending','Approved','Rejected','Suspended'].includes(this.bizFilter)) return b.status === this.bizFilter;
+        if (this.bizFilter === 'verified') return b.verified;
+        if (this.bizFilter === 'featured') return b.featured;
+        if (this.bizFilter === 'free') return b.planId === 'free';
+        if (this.bizFilter === 'paid') return b.planId !== 'free';
+        return true;
+      });
+      root.innerHTML = `
+        <div class="flex justify-between items-center wrap gap-2 mb-3">
+          <div class="flex gap-1 wrap">
+            ${['all','Approved','Pending','Rejected','Suspended','verified','featured','free','paid'].map(f =>
+              `<button class="btn btn-xs ${this.bizFilter===f?'btn-primary':'btn-outline'}" onclick="AdminPanel.bizFilter='${f}';AdminPanel.renderTab()">${f.toUpperCase()}</button>`
+            ).join('')}
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="AdminPanel.openAddBizModal()">+ Add Business</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Business</th><th>Category</th><th>Plan</th><th>Status</th><th>Badges</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${list.map(b => `
+                <tr>
+                  <td><strong>${b.emoji} ${esc(b.name)}</strong><div class="text-xs text-muted">${esc(b.city)} • ${esc(b.phone)}</div></td>
+                  <td>${esc(getCat(b.catId).name)}</td>
+                  <td><span class="badge badge-purple">${esc(b.planId.toUpperCase())}</span></td>
+                  <td><span class="badge ${b.status==='Approved'?'badge-green':b.status==='Pending'?'badge-amber':'badge-red'}">${b.status}</span></td>
+                  <td>${b.verified?'✓ Verified ':''}${b.featured?'⭐ Featured':''}</td>
+                  <td>
+                    <div class="flex gap-1 wrap">
+                      ${b.status !== 'Approved' ? `<button class="btn btn-xs btn-success" onclick="AdminPanel.setBizStatus('${b.id}','Approved',b.verified)">Approve</button>` : `<button class="btn btn-xs btn-outline" onclick="AdminPanel.setBizStatus('${b.id}','Suspended',false)">Suspend</button>`}
+                      <button class="btn btn-xs btn-secondary" onclick="AdminPanel.toggleVerify('${b.id}')">${b.verified?'Unverify':'Verify'}</button>
+                      <button class="btn btn-xs btn-outline" onclick="AdminPanel.toggleFeature('${b.id}')">${b.featured?'Unfeature':'Feature'}</button>
+                      <button class="btn btn-xs btn-danger" onclick="AdminPanel.deleteBiz('${b.id}')">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'customers') {
+      const custs = D.users.filter(u => u.role === 'customer');
+      root.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>City</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${custs.map(u => `
+                <tr>
+                  <td><strong>${esc(u.name)}</strong></td><td>${esc(u.mobile)}</td><td>${esc(u.email)}</td><td>${esc(u.city)}</td>
+                  <td><span class="badge ${u.active?'badge-green':'badge-red'}">${u.active?'Active':'Blocked'}</span></td>
+                  <td><button class="btn btn-xs btn-outline" onclick="u=Store.data.users.find(x=>x.id==='${u.id}');u.active=!u.active;Store.save();AdminPanel.renderTab()">${u.active?'Block':'Activate'}</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'categories') {
+      root.innerHTML = `
+        <div class="grid-2">
+          <div class="card" style="padding:18px">
+            <h4 class="font-bold mb-3">Create New Category</h4>
+            <form onsubmit="AdminPanel.addCategory(event)">
+              <div class="form-group"><label class="form-label">Category Name *</label><input id="nc-name" class="form-control" required/></div>
+              <div class="grid-2">
+                <div class="form-group"><label class="form-label">Icon Emoji *</label><input id="nc-icon" class="form-control" value="🛍️" required/></div>
+                <div class="form-group"><label class="form-label">Display Order</label><input type="number" id="nc-ord" class="form-control" value="${D.categories.length+1}"/></div>
+              </div>
+              <div class="form-group"><label class="form-label">Description</label><input id="nc-desc" class="form-control" required/></div>
+              <button class="btn btn-primary w-full">Add Category</button>
+            </form>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Category</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${D.categories.sort((a,b)=>a.order-b.order).map(c => `
+                  <tr>
+                    <td>${c.icon} <strong>${esc(c.name)}</strong></td>
+                    <td>${c.order}</td>
+                    <td><span class="badge ${c.active?'badge-green':'badge-red'}">${c.active?'Active':'Inactive'}</span></td>
+                    <td>
+                      <div class="flex gap-1">
+                        <button class="btn btn-xs btn-outline" onclick="c=Store.data.categories.find(x=>x.id==='${c.id}');c.active=!c.active;Store.save();AdminPanel.renderTab()">Toggle</button>
+                        <button class="btn btn-xs btn-danger" onclick="Store.data.categories=Store.data.categories.filter(x=>x.id!=='${c.id}');Store.save();AdminPanel.renderTab()">Del</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'subcategories') {
+      root.innerHTML = `
+        <div class="card" style="padding:18px;margin-bottom:16px">
+          <h4 class="font-bold mb-2">Add Subcategory</h4>
+          <div class="flex gap-2 wrap">
+            <select id="sc-parent" class="form-control" style="flex:1 1 200px">${D.categories.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
+            <input id="sc-name" class="form-control" style="flex:1 1 200px" placeholder="New Subcategory Name"/>
+            <button class="btn btn-primary" onclick="AdminPanel.addSubcategory()">+ Add Subcategory</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          ${D.categories.map(c => `
+            <div class="card" style="padding:14px">
+              <strong>${c.icon} ${esc(c.name)}</strong>
+              <div class="flex wrap gap-1 mt-2">
+                ${(c.subs||[]).map((s,i) => `<span class="badge badge-slate">${esc(s)} <button onclick="c=Store.data.categories.find(x=>x.id==='${c.id}');c.subs.splice(${i},1);Store.save();AdminPanel.renderTab()">✕</button></span>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'enquiries') {
+      root.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Customer</th><th>Business</th><th>Service</th><th>Status</th></tr></thead>
+            <tbody>
+              ${D.enquiries.map(e => `
+                <tr><td>${e.date}</td><td>${esc(e.customerName)} (${esc(e.mobile)})</td><td>${esc(e.bizName)}</td><td>${esc(e.service)}</td><td><span class="badge badge-blue">${e.status}</span></td></tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'reviews') {
+      root.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Business</th><th>User</th><th>Rating</th><th>Review</th><th>Flag</th><th>Action</th></tr></thead>
+            <tbody>
+              ${D.reviews.map(r => {
+                const b = D.businesses.find(x => x.id === r.bizId);
+                return `
+                  <tr>
+                    <td>${esc(b?.name || r.bizId)}</td><td>${esc(r.userName)}</td><td>★ ${r.rating}</td>
+                    <td style="max-width:280px">${esc(r.text)}</td>
+                    <td>${r.reported ? '<span class="badge badge-red">🚩 Reported</span>' : '<span class="badge badge-green">Clean</span>'}</td>
+                    <td>
+                      <div class="flex gap-1">
+                        <button class="btn btn-xs btn-outline" onclick="r=Store.data.reviews.find(x=>x.id==='${r.id}');r.reported=false;Store.save();AdminPanel.renderTab()">Clear Flag</button>
+                        <button class="btn btn-xs btn-danger" onclick="Store.data.reviews=Store.data.reviews.filter(x=>x.id!=='${r.id}');Store.save();AdminPanel.renderTab()">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'plans') {
+      root.innerHTML = `
+        <div class="grid-4">
+          ${D.plans.map(p => `
+            <div class="card" style="padding:18px">
+              <h4 class="font-bold">${esc(p.name)}</h4>
+              <div class="form-group mt-2"><label class="form-label">Price (₹)</label><input type="number" class="form-control" value="${p.price}" onchange="Store.data.plans.find(x=>x.id==='${p.id}').price=Number(this.value);Store.save();toast('Plan price updated','success')"/></div>
+              <div class="form-group"><label class="form-label">Duration (Days)</label><input type="number" class="form-control" value="${p.durationDays}" onchange="Store.data.plans.find(x=>x.id==='${p.id}').durationDays=Number(this.value);Store.save()"/></div>
+              <div class="form-group"><label class="form-label">Photo Limit</label><input type="number" class="form-control" value="${p.photoLimit}" onchange="Store.data.plans.find(x=>x.id==='${p.id}').photoLimit=Number(this.value);Store.save()"/></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'payments') {
+      const tot = D.payments.reduce((a,b)=>a+b.amount,0);
+      root.innerHTML = `
+        <div class="grid-3 mb-3">
+          <div class="stat-card"><div class="stat-label">Total Revenue</div><div class="stat-val" style="color:var(--success)">₹${tot.toLocaleString('en-IN')}</div></div>
+          <div class="stat-card"><div class="stat-label">Successful Payments</div><div class="stat-val">${D.payments.filter(p=>p.status==='Success').length}</div></div>
+          <div class="stat-card"><div class="stat-label">Razorpay Key ID</div><div class="stat-val" style="font-size:14px">${esc(D.settings.razorpayKeyId)}</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Txn ID</th><th>Business</th><th>Plan / Ad</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody>
+              ${D.payments.map(p => `
+                <tr><td>${esc(p.razorpayId)}</td><td>${esc(p.bizName)}</td><td>${esc(p.plan)}</td><td>${esc(p.type)}</td><td><strong>₹${p.amount}</strong></td><td><span class="badge badge-green">${p.status}</span></td><td>${p.date}</td></tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'ads' || this.tab === 'banners') {
+      root.innerHTML = `
+        <div class="card" style="padding:18px;margin-bottom:16px">
+          <h4 class="font-bold mb-2">Create Home Banner / Advertisement</h4>
+          <form class="grid-3" onsubmit="AdminPanel.addAd(event)">
+            <input id="ad-name" class="form-control" placeholder="Campaign Name" required/>
+            <select id="ad-biz" class="form-control">${D.businesses.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>
+            <input id="ad-head" class="form-control" placeholder="Banner Headline Text" required/>
+            <select id="ad-type" class="form-control"><option>Home Page Banner</option><option>Sponsored Search Results</option><option>Featured Business</option><option>Category Promotion</option></select>
+            <input type="number" id="ad-budget" class="form-control" placeholder="Budget (₹)" value="2500"/>
+            <button class="btn btn-primary w-full">Publish Advertisement</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Campaign</th><th>Business</th><th>Type</th><th>Headline</th><th>Budget</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${D.ads.map(a => `
+                <tr>
+                  <td><strong>${esc(a.name)}</strong></td><td>${esc(a.bizName)}</td><td>${esc(a.type)}</td><td>${esc(a.headline)}</td><td>₹${a.budget}</td>
+                  <td><span class="badge ${a.status==='Active'?'badge-green':'badge-amber'}">${a.status}</span></td>
+                  <td><button class="btn btn-xs btn-outline" onclick="a=Store.data.ads.find(x=>x.id==='${a.id}');a.status=a.status==='Active'?'Paused':'Active';Store.save();AdminPanel.renderTab()">Toggle</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'featured') {
+      root.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Business</th><th>City</th><th>Plan</th><th>Featured</th><th>Action</th></tr></thead>
+            <tbody>
+              ${D.businesses.map(b => `
+                <tr><td>${b.emoji} ${esc(b.name)}</td><td>${esc(b.city)}</td><td>${esc(b.planId)}</td><td>${b.featured?'⭐ Yes':'No'}</td>
+                <td><button class="btn btn-xs btn-primary" onclick="AdminPanel.toggleFeature('${b.id}')">${b.featured?'Remove Featured':'Make Featured'}</button></td></tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'coupons') {
+      root.innerHTML = `
+        <div class="card" style="padding:18px;margin-bottom:16px">
+          <h4 class="font-bold mb-2">Create Promo Coupon</h4>
+          <form class="flex gap-2 wrap" onsubmit="AdminPanel.addCoupon(event)">
+            <input id="cp-code" class="form-control" style="flex:1 1 130px" placeholder="CODE20" required/>
+            <input type="number" id="cp-pct" class="form-control" style="flex:1 1 100px" placeholder="% Off" value="20" required/>
+            <input type="number" id="cp-max" class="form-control" style="flex:1 1 110px" placeholder="Max ₹" value="500" required/>
+            <input id="cp-tgt" class="form-control" style="flex:1 1 160px" placeholder="Target" value="All Plans"/>
+            <button class="btn btn-primary">Create Coupon</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Code</th><th>Discount</th><th>Max Cap</th><th>Target</th><th>Status</th></tr></thead>
+          <tbody>${D.coupons.map(c=>`<tr><td><strong>${esc(c.code)}</strong></td><td>${c.discountPct}%</td><td>₹${c.maxDiscount}</td><td>${esc(c.target)}</td><td><button class="btn btn-xs ${c.active?'btn-success':'btn-danger'}" onclick="c=Store.data.coupons.find(x=>x.id==='${c.id}');c.active=!c.active;Store.save();AdminPanel.renderTab()">${c.active?'Active':'Paused'}</button></td></tr>`).join('')}</tbody></table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'notifications') {
+      root.innerHTML = `
+        <div class="card" style="padding:18px;margin-bottom:16px">
+          <h4 class="font-bold mb-2">Send Push Notification (Broadcast / Targeted)</h4>
+          <form class="grid-2" onsubmit="AdminPanel.sendNotification(event)">
+            <select id="nt-tgt" class="form-control"><option value="all">Broadcast (All Users)</option><option value="customer">Customers Only</option><option value="owner">Business Owners Only</option></select>
+            <input id="nt-title" class="form-control" placeholder="Notification Title" required/>
+            <input id="nt-msg" class="form-control" style="grid-column:1/-1" placeholder="Message body..." required/>
+            <button class="btn btn-primary">Send Notification Now</button>
+          </form>
+        </div>
+        <div class="flex flex-col gap-2">
+          ${D.notifications.map(n=>`<div class="card" style="padding:12px"><strong>[${n.target.toUpperCase()}] ${esc(n.title)}</strong> — <span class="text-sm text-muted">${esc(n.msg)}</span></div>`).join('')}
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'reports') {
+      root.innerHTML = `
+        <div class="card" style="padding:22px">
+          <h4 class="font-bold mb-2">Platform Reports &amp; Data Export</h4>
+          <p class="text-sm text-muted mb-3">Download live snapshot of all Businesses, Enquiries, Reviews, and Razorpay Payments.</p>
+          <button class="btn btn-primary" onclick="AdminPanel.exportJSON()">⬇️ Export Full Database Report (JSON)</button>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'cms') {
+      root.innerHTML = `
+        <div class="card" style="padding:20px">
+          <h4 class="font-bold mb-3">CMS Pages Management</h4>
+          <div class="form-group"><label class="form-label">About Us</label><textarea id="cms-about" class="form-control">${esc(D.cms.about)}</textarea></div>
+          <div class="form-group"><label class="form-label">Privacy Policy</label><textarea id="cms-priv" class="form-control">${esc(D.cms.privacy)}</textarea></div>
+          <div class="form-group"><label class="form-label">Terms &amp; Conditions</label><textarea id="cms-terms" class="form-control">${esc(D.cms.terms)}</textarea></div>
+          <button class="btn btn-primary w-full" onclick="Store.data.cms={about:document.getElementById('cms-about').value,privacy:document.getElementById('cms-priv').value,terms:document.getElementById('cms-terms').value};Store.save();toast('CMS pages updated live!','success')">Save CMS Content</button>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'tickets') {
+      root.innerHTML = `
+        <div class="table-wrap">
+          <table><thead><tr><th>Ticket</th><th>User</th><th>Role</th><th>Subject</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>${D.tickets.map(t=>`<tr><td>${esc(t.id)}</td><td>${esc(t.user)}</td><td>${esc(t.role)}</td><td>${esc(t.subject)}</td><td><span class="badge ${t.status==='Resolved'?'badge-green':'badge-amber'}">${t.status}</span></td><td><button class="btn btn-xs btn-success" onclick="t=Store.data.tickets.find(x=>x.id==='${t.id}');t.status='Resolved';Store.save();AdminPanel.renderTab()">Mark Resolved</button></td></tr>`).join('')}</tbody></table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'staff') {
+      root.innerHTML = `
+        <div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+          <tbody>${D.staff.map(s=>`<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.email)}</td><td><span class="badge badge-blue">${esc(s.role)}</span></td><td><span class="badge badge-green">${s.status}</span></td></tr>`).join('')}</tbody></table>
+        </div>
+      `;
+    }
+
+    else if (this.tab === 'settings') {
+      root.innerHTML = `
+        <div class="card" style="padding:20px;max-width:600px">
+          <h4 class="font-bold mb-3">Platform &amp; Gateway Settings</h4>
+          <div class="form-group"><label class="form-label">Application Name</label><input id="st-app" class="form-control" value="${esc(D.settings.appName)}"/></div>
+          <div class="form-group"><label class="form-label">Razorpay Key ID (Public)</label><input id="st-rzp" class="form-control" value="${esc(D.settings.razorpayKeyId)}"/></div>
+          <div class="form-group"><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="st-auto" ${D.settings.autoApprove?'checked':''}/> Auto-Approve New Business Registrations</label></div>
+          <div class="flex gap-2 wrap">
+            <button class="btn btn-primary" onclick="Store.data.settings.appName=document.getElementById('st-app').value;Store.data.settings.razorpayKeyId=document.getElementById('st-rzp').value;Store.data.settings.autoApprove=document.getElementById('st-auto').checked;Store.save();toast('Settings saved!','success')">Save Settings</button>
+            <button class="btn btn-danger" onclick="if(confirm('Reset demo database to initial seed?')){Store.reset();AdminPanel.renderTab();toast('Demo DB Reset Complete','info')}">Reset Demo Data</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  renderBarChartSVG(pairs, color) {
+    const max = Math.max(...pairs.map(p => p[1]), 1);
+    const w = 420, h = 180, bw = 42, gap = (w - 40) / pairs.length;
+    const bars = pairs.map(([lbl, val], i) => {
+      const bh = Math.round((val / max) * 120);
+      const x = 30 + i * gap;
+      const y = 140 - bh;
+      return `
+        <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${color}" opacity="0.88"/>
+        <text x="${x + bw/2}" y="${y - 6}" text-anchor="middle" font-size="11" fill="#475569" font-weight="700">${val}</text>
+        <text x="${x + bw/2}" y="162" text-anchor="middle" font-size="11" fill="#64748B">${esc(lbl)}</text>
+      `;
+    }).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto">${bars}</svg>`;
+  },
+
+  setBizStatus(id, status, verify) {
+    const b = Store.data.businesses.find(x => x.id === id);
+    if (!b) return;
+    b.status = status;
+    if (verify) b.verified = true;
+    Store.data.notifications.unshift({ id:'ntf-'+Date.now(), target:'owner', title:`Business ${status}`, msg:`${b.name} status updated to ${status}.`, time:'Just now', read:false });
+    Store.save();
+    this.renderMenu();
+    this.renderTab();
+    toast(`${b.name} marked ${status}!`, 'success');
+  },
+
+  toggleVerify(id) {
+    const b = Store.data.businesses.find(x => x.id === id);
+    if (b) { b.verified = !b.verified; Store.save(); this.renderTab(); toast('Verification toggled', 'info'); }
+  },
+
+  toggleFeature(id) {
+    const b = Store.data.businesses.find(x => x.id === id);
+    if (b) { b.featured = !b.featured; Store.save(); this.renderTab(); toast('Featured status updated', 'info'); }
+  },
+
+  deleteBiz(id) {
+    if (!confirm('Delete this business permanently?')) return;
+    Store.data.businesses = Store.data.businesses.filter(b => b.id !== id);
+    Store.save();
+    this.renderMenu();
+    this.renderTab();
+    toast('Business deleted', 'info');
+  },
+
+  openAddBizModal() {
+    openModal('Add Business (Admin)', `
+      <form onsubmit="event.preventDefault();const cat=getCat(document.getElementById('ab-cat').value);Store.data.businesses.unshift({id:'biz-'+Date.now(),ownerId:'usr-admin-1',name:document.getElementById('ab-name').value,catId:cat.id,subcat:'General',desc:document.getElementById('ab-desc').value,address:document.getElementById('ab-addr').value,city:'Bengaluru',state:'Karnataka',pin:'560001',phone:document.getElementById('ab-ph').value,whatsapp:document.getElementById('ab-ph').value,email:'',website:'',gst:'',openNow:true,hours:'9 AM - 9 PM',schedule:{Mon:'9 AM - 9 PM'},status:'Approved',verified:true,featured:false,planId:'free',planExpiry:'2027-12-31',distance:1.9,priceRange:'₹₹',mapX:50,mapY:50,emoji:cat.icon,c1:'#2563EB',c2:'#1E3A8A',views:1,searches:1,calls:0,waClicks:0,createdAt:new Date().toISOString().slice(0,10),services:[],products:[],offers:[],faqs:[],docs:['Admin Added']});Store.save();closeModal();AdminPanel.renderTab();toast('Business added &amp; published!','success')">
+        <div class="form-group"><label class="form-label">Business Name</label><input id="ab-name" class="form-control" required/></div>
+        <div class="form-group"><label class="form-label">Category</label><select id="ab-cat" class="form-control">${Store.data.categories.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select></div>
+        <div class="form-group"><label class="form-label">Phone</label><input id="ab-ph" class="form-control" required/></div>
+        <div class="form-group"><label class="form-label">Address</label><input id="ab-addr" class="form-control" required/></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea id="ab-desc" class="form-control" required></textarea></div>
+        <button class="btn btn-primary w-full">Save &amp; Publish Live</button>
+      </form>
+    `, 'modal-sm');
+  },
+
+  addCategory(e) {
+    e.preventDefault();
+    Store.data.categories.push({
+      id: 'cat-' + Date.now(),
+      name: document.getElementById('nc-name').value.trim(),
+      icon: document.getElementById('nc-icon').value.trim() || '🏪',
+      color: '#EFF6FF',
+      desc: document.getElementById('nc-desc').value.trim(),
+      order: Number(document.getElementById('nc-ord').value) || 99,
+      active: true,
+      subs: []
+    });
+    Store.save();
+    this.renderTab();
+    toast('New category created!', 'success');
+  },
+
+  addSubcategory() {
+    const cid = document.getElementById('sc-parent').value;
+    const name = document.getElementById('sc-name').value.trim();
+    if (!name) return;
+    const cat = Store.data.categories.find(c => c.id === cid);
+    cat.subs = cat.subs || [];
+    cat.subs.push(name);
+    Store.save();
+    this.renderTab();
+    toast('Subcategory added!', 'success');
+  },
+
+  addAd(e) {
+    e.preventDefault();
+    const b = Store.data.businesses.find(x => x.id === document.getElementById('ad-biz').value);
+    Store.data.ads.unshift({
+      id: 'ad-' + Date.now(),
+      name: document.getElementById('ad-name').value.trim(),
+      bizId: b.id,
+      bizName: b.name,
+      type: document.getElementById('ad-type').value,
+      targetCat: getCat(b.catId).name,
+      targetCity: b.city,
+      start: new Date().toISOString().slice(0,10),
+      end: '2027-01-31',
+      budget: Number(document.getElementById('ad-budget').value) || 2000,
+      status: 'Active',
+      headline: document.getElementById('ad-head').value.trim(),
+      cta: 'View Offer'
+    });
+    Store.save();
+    this.renderTab();
+    toast('Advertisement published!', 'success');
+  },
+
+  addCoupon(e) {
+    e.preventDefault();
+    Store.data.coupons.unshift({
+      id: 'cpn-' + Date.now(),
+      code: document.getElementById('cp-code').value.trim().toUpperCase(),
+      discountPct: Number(document.getElementById('cp-pct').value),
+      maxDiscount: Number(document.getElementById('cp-max').value),
+      target: document.getElementById('cp-tgt').value.trim(),
+      active: true,
+      expiry: '2027-03-31'
+    });
+    Store.save();
+    this.renderTab();
+    toast('Coupon created!', 'success');
+  },
+
+  sendNotification(e) {
+    e.preventDefault();
+    Store.data.notifications.unshift({
+      id: 'ntf-' + Date.now(),
+      target: document.getElementById('nt-tgt').value,
+      title: document.getElementById('nt-title').value.trim(),
+      msg: document.getElementById('nt-msg').value.trim(),
+      time: 'Just now',
+      read: false
+    });
+    Store.save();
+    this.renderTab();
+    toast('Notification dispatched!', 'success');
+  },
+
+  exportJSON() {
+    const blob = new Blob([JSON.stringify(Store.data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'localhub-report-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+    toast('Report downloaded!', 'success');
+  }
+};
+
+/* ============================================================================
+   BOOT APPLICATION DIRECTLY ON CUSTOMER PANEL
+   ============================================================================ */
+document.addEventListener('click', (e) => {
+  const box = document.getElementById('search-suggestions');
+  if (box && !e.target.closest('.search-box-wrap')) box.classList.add('hidden');
+});
+
+App.init();
+</script>
+</body>
+</html>
